@@ -123,7 +123,14 @@ export interface Service {
   summary: string;
   /** Problem-aware subhead for the service hero. */
   intro: string;
+  /** The hero photo (and the photo slot in the shot list). */
   image: string;
+  /**
+   * "diagram": the hero shows the service's system section instead of the photo, for
+   * services whose only stock photos show the problem rather than the fix. Remove it
+   * once a photo of your own finished work replaces `image`.
+   */
+  heroVisual?: "diagram";
   keyFacts: {
     duration: Fact;
     warranty: Fact;
@@ -220,6 +227,35 @@ export interface Client {
   logo?: string;
 }
 
+/**
+ * A project from the company's own records (the company profile): what it was,
+ * for whom, where, the scope and its status. Names and facts only — contract
+ * values and site contacts are deliberately left out. Not a case study: case
+ * studies (`Project`) need photos, the challenge and the result.
+ */
+export interface ProjectRecord {
+  slug: string;
+  name: string;
+  /** The developer or organisation, as the profile names it. */
+  client?: string;
+  /** Locality as the profile gives it; left out when the profile doesn't say. */
+  location?: string;
+  /** Scope as the profile states it. */
+  scope: string;
+  /** Status as of the company profile (2026). */
+  status: "ongoing" | "completed";
+  /** Completion as the profile states it, e.g. "May 2025" or "2017–2020". */
+  completed?: string;
+  /** Size or scale as the profile states it, e.g. "Approx. 60,000 sq ft" or "50 floors". */
+  scale?: string;
+  /** Only where the profile makes it clear. */
+  kind?: "residential" | "society" | "commercial" | "industrial" | "institutional";
+  /** Shown in short lists (home page, proof strip). */
+  featured?: boolean;
+  /** Where in the company profile it's recorded, so each line can be checked. */
+  source: string;
+}
+
 /** A kind of building or client, used on the Projects page. */
 export interface Sector {
   id: string;
@@ -234,9 +270,9 @@ export interface Sector {
   services: string[];
 }
 
-/** A photo in the home hero slideshow. */
+/** A photo for the home hero (16:9, with a 4:5 portrait crop for phones). */
 export interface HeroSlide {
-  /** Short caption on the slide picker, describing what the photo shows. */
+  /** Short caption describing what the photo shows, shown with "(stock photo)". */
   label: string;
   /** Image id of the 16:9 photo for wide screens. */
   image: string;
@@ -289,6 +325,8 @@ export interface Stat {
 export interface ProcessStep {
   title: string;
   description: string;
+  /** The same step in a few words, for compact strips (the home page's How we work band). */
+  short?: string;
   /** Typical timing for the step; hidden while it's a placeholder. */
   timing?: Fact;
 }

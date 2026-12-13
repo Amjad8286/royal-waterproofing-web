@@ -53,7 +53,7 @@ const samples: Group[] = [
     items: [
       ...stats.filter((s) => s.placeholder).map((s) => `Stat: ${s.prefix ?? ""}${s.value}${s.suffix} ${s.label}`),
       ...(site.rating.placeholder ? [`Rating: ${site.rating.average}/5 from ${site.rating.count} reviews`] : []),
-      ...(site.warranty.placeholder ? [`Warranty headline: "${site.warranty.headline}" / "${site.warranty.upTo.value}"`] : []),
+      ...(site.warranty.placeholder ? [`Warranty headline: "${site.warranty.headline}"`] : []),
       ...processSteps.filter((s) => s.timing?.placeholder).map((s) => `Process timing — ${s.title}: "${s.timing?.value}"`),
       ...certifications.filter((c) => c.placeholder).map((c) => `Credential: ${c.title}`),
     ],

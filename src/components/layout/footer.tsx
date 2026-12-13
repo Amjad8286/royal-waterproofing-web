@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
-import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
-import { site, trustPoints } from "@/config/site";
+import { site } from "@/config/site";
+import { footerAreas } from "@/content/areas";
 import { trackAttrs } from "@/lib/analytics";
 import { getAreas, getServices } from "@/lib/content";
+import { resolveSlugs } from "@/lib/relations";
 import { whatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 import { Container } from "./container";
 import type { NavAvailability } from "./nav-types";
@@ -21,13 +22,16 @@ function ColumnTitle({ id, children }: { id: string; children: string }) {
 }
 
 export async function Footer({ available }: { available: NavAvailability }) {
-  const [services, areas] = await Promise.all([getServices(), getAreas()]);
+  const [services, allAreas] = await Promise.all([getServices(), getAreas()]);
+  // Eight areas, one or two per zone; every area page is linked from /service-areas.
+  const areas = resolveSlugs(allAreas, footerAreas);
   const year = new Date().getFullYear();
   const companyLinks = [
     { href: "/about", label: "About us" },
-    { href: "/projects", label: "Projects" },
+    { href: "/projects", label: "Our work" },
     ...(available.gallery ? [{ href: "/gallery", label: "Photo gallery" }] : []),
     ...(available.reviews ? [{ href: "/reviews", label: "Reviews" }] : []),
+    { href: "/how-we-work", label: "How we work" },
     { href: "/service-areas", label: "Service areas" },
     { href: "/faq", label: "FAQ" },
     { href: "/contact", label: "Contact" },
@@ -35,20 +39,14 @@ export async function Footer({ available }: { available: NavAvailability }) {
 
   return (
     <footer className="tone-navy bg-navy-950 text-white/75">
-      <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-20">
-        <div className="sm:col-span-2 lg:col-span-4">
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:gap-12 sm:py-16 lg:grid-cols-12 lg:gap-10 lg:py-20">
+        <div className="col-span-2 lg:col-span-4">
           <Link href="/" aria-label={`${site.name} — home`} className="inline-block rounded-sm">
             <Logo tone="light" className="w-44" />
           </Link>
-          <p className="mt-5 max-w-sm">{site.description}</p>
-          <ul className="mt-6 space-y-2.5 text-sm">
-            {trustPoints.slice(0, 2).map((point) => (
-              <li key={point.text} className="flex items-center gap-2.5">
-                <Icon name={point.icon} className="size-4 text-wave-300" />
-                {point.text}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-5 max-w-sm">
+            {site.specialism}, for flats, housing societies and businesses across {site.market.serviceRegion}.
+          </p>
           {site.social.length > 0 ? (
             <ul className="mt-6 flex gap-4 text-sm">
               {site.social.map((s) => (
@@ -64,7 +62,8 @@ export async function Footer({ available }: { available: NavAvailability }) {
 
         <nav aria-labelledby="footer-services" className="lg:col-span-3">
           <ColumnTitle id="footer-services">Services</ColumnTitle>
-          <ul className="mt-4 space-y-1 text-sm">
+          {/* Two columns on phones, where long names wrap: a little more space between them. */}
+          <ul className="mt-4 space-y-2 text-sm sm:space-y-1">
             {services.map((service) => (
               <li key={service.slug}>
                 <Link href={`/services/${service.slug}`} className={linkClass}>
@@ -77,7 +76,7 @@ export async function Footer({ available }: { available: NavAvailability }) {
 
         <nav aria-labelledby="footer-company" className="lg:col-span-2">
           <ColumnTitle id="footer-company">Company</ColumnTitle>
-          <ul className="mt-4 space-y-1 text-sm">
+          <ul className="mt-4 space-y-2 text-sm sm:space-y-1">
             {companyLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>
@@ -88,7 +87,7 @@ export async function Footer({ available }: { available: NavAvailability }) {
           </ul>
         </nav>
 
-        <div className="sm:col-span-2 lg:col-span-3">
+        <div className="col-span-2 lg:col-span-3">
           <ColumnTitle id="footer-contact">Contact</ColumnTitle>
           <address className="mt-4 space-y-3.5 text-sm not-italic">
             <a
@@ -136,7 +135,7 @@ export async function Footer({ available }: { available: NavAvailability }) {
           </address>
         </div>
 
-        <nav aria-labelledby="footer-areas" className="border-t border-white/10 pt-8 sm:col-span-2 lg:col-span-12">
+        <nav aria-labelledby="footer-areas" className="col-span-2 border-t border-white/10 pt-8 lg:col-span-12">
           <ColumnTitle id="footer-areas">Areas we serve</ColumnTitle>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
             {areas.map((area) => (

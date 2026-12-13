@@ -68,9 +68,11 @@ test("gallery lightbox: keyboard navigation, Escape, focus return", async ({ pag
 test("navigation links to the gallery and reviews once they have content", async ({ page, isMobile }) => {
   test.skip(isMobile, "Desktop navigation");
   await page.goto("/");
-  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Reviews" })).toBeVisible();
-  await page.getByRole("button", { name: "Projects" }).click();
-  await expect(page.locator("#menu-projects").getByRole("link", { name: /Photo gallery/ })).toBeVisible();
+  // Both live under "Our work", which turns into a menu once either has content.
+  await page.getByRole("button", { name: "Our work" }).click();
+  const menu = page.locator("#menu-projects");
+  await expect(menu.getByRole("link", { name: /Photo gallery/ })).toBeVisible();
+  await expect(menu.getByRole("link", { name: /Reviews/ })).toBeVisible();
 });
 
 test("sample pages also use only reviewed, people-free images", async ({ page }, testInfo) => {

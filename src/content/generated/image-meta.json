@@ -390,166 +390,166 @@
     "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4WAoAAAAQAAAACwAACAAAQUxQSCEAAAABD9D/iAgoiiQnyp1wvymUIA4tMYuIiP4nfEff2nFLtlwAVlA4ICoAAACwAQCdASoMAAkAA4BaJZwCdAEU5UAQAP7traZnzBwwNx/MScw6eotwAAA=",
     "highlights": 0.785
   },
+  "/images/photos/basement-car-park.webp": {
+    "width": 1600,
+    "height": 1200,
+    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoMAAkAA4BaJZQCdAEOy+QqCAD+z36zkbhhBOT31S82HJh++zwQk5tom0JZr8TC6AJJwAAA",
+    "highlights": 0.209
+  },
   "/images/photos/basement-concrete-wall.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoMAAkAA4BaJZQAApmDMADNvahwNSX9qCCWyvSzAAA=",
-    "highlights": 0.307
+    "blurDataURL": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoMAAkAA4BaJZwAAubHTFHAAOHtAwQT+FRkq6gzuHCBAAAA",
+    "highlights": 0.336
   },
   "/images/photos/basement-parking-puddles-portrait.webp": {
     "width": 1280,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABwAQCdASoMAA8AA4BaJZQAAlA44AD+6kTDwhJADWyO0qweYTqhsTZWdBSw3uWfgDprTrnwEoSFhoXiXDHgZgwYbsqOsasvEc44CC0FYAA=",
-    "highlights": 0.255
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoMAA8AA4BaJYwCdAD1V/3EYpgA/ua5OKOnSZHOevN4nVDYmytNyUt/UWf1ZVQt53grj+3+CkMqV7gYg6PigTqpZeLkWhCnv8AAAA==",
+    "highlights": 0.274
   },
   "/images/photos/basement-parking-puddles-wide.webp": {
     "width": 2400,
     "height": 1350,
-    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoMAAcAA4BaJaQAAlr5UGgPAAD+h6kFJna/uaizcP90ZNlfhQEedNbgvjmky3hzyNH7Sq+puMHHMcAA",
-    "highlights": 0.294
-  },
-  "/images/photos/basement-parking-puddles.webp": {
-    "width": 1600,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoMAAkAA4BaJZwAAxeeMgu4SAD+3PyyR0KM23oHfCcQOUBwNPJvGTLaeFgy4+E+cNLfIrHj8bTzxRLScwwKAAAA",
-    "highlights": 0.265
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoMAAcAA4BaJZQCdAD5i70H4+aAAP5JcFIjgY6nYEkN3yLmrkYpqYMVVXXmcBcaVhwsfifm5Rt/FPcTxeAAAA==",
+    "highlights": 0.318
   },
   "/images/photos/bathroom-floor-drain.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoMAAkAA4BaJaQAAudighlwAAD+7WPBvnkaIMJ3ovRqlnzPWS6tKYm8pCq+43yrc2oOAAAA",
-    "highlights": 0.707
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoMAAkAA4BaJaQAAudighlwAAD+8eIi7Ai2rswyCaOU81Yms33bQjgrqbHKpgDrUNOAAA==",
+    "highlights": 0.757
   },
   "/images/photos/bathroom-tiled-corner.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoMAAkAA4BaJYwCdH8AFaytwAD+tvvRpO9Mof25p/SNO95YcMbeM7Hsn1uMpmBjjcqgsGDdAAA=",
-    "highlights": 0.656
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAgCdASoMAAkAA4BaJZQCdH8AFc3MXyXoIAD+17qKqkYlSSC2N0W8AkZslkGxWC8Y1SpB6iuQbpkiSvIAAA==",
+    "highlights": 0.708
   },
   "/images/photos/coating-roller-pails-portrait.webp": {
     "width": 1280,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoMAA8AA4BaJQBOgBIQqQ0AANXLZpX1EUhqh4HAE3Dq9zD1TyMq26E2e0RqXCOhU5JTkGtGxDxIVJXwF4AAAA==",
-    "highlights": 0.428
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAQCdASoMAA8AA4BaJQBOgBIRG1gA9wOA0WaeSP7j+wThgUSyYYLlET7uiSTtGDXstd1BFTMQYiSIOSzdkjLN6EwAAA==",
+    "highlights": 0.473
   },
   "/images/photos/coating-roller-pails-wide.webp": {
     "width": 2400,
     "height": 1350,
-    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoMAAcAA4BaJbACdACQ8hIgAMnzxTjzoRBrO5znYNqGOjpmd/nEICaBJDO56HgEYDNW+1oY2BaSV7XtWgAAAA==",
-    "highlights": 0.358
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAAcAA4BaJbACdH8AE1auBgAA3KKp950sqA3CBpQ35v+LTYKqh1tR4FR0Ul0tAg+fkglI/jSMo17oAAA=",
+    "highlights": 0.396
   },
   "/images/photos/coating-roller-pails.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoMAAkAA4BaJZgCdACgLzIAANbPDoWJkGDDBjZI8gChCjAAGdFxabOmYkF0FhKnEB2hh+CFfRT/gAAA",
-    "highlights": 0.433
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoMAAkAA4BaJYgCdACNjYgAAPcGhpr9szXiermPi97czGTfAeJPaQxYJfol8qscPOrvD2hh6SOiIAAA",
+    "highlights": 0.481
   },
   "/images/photos/concrete-frame-construction.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwAgCdASoMAAkAA4BaJZQCdAEfbo0P3p7HAAD+8I4fsL/TPEQRaJjgKwub8fy0kjUCUYZQHBEWE9Z+PFhCKE+0b2ul+5i5QAA=",
-    "highlights": 0.805
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAAkAA4BaJZwC7AEfbn8/o4AA/vJyLa32k/F64yauIpprSeFpdo2jhwL+7QjugGhKz/gvW3eduX0BupSmAAAA",
+    "highlights": 0.845
   },
   "/images/photos/crack-seepage-stains-portrait.webp": {
     "width": 1280,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAQAgCdASoMAA8AA4BaJYwC7AEO+DEAmpeAAP7TibMmmas7QKwUCjM4jP1NBuZ1m271/kWNEEAAAA==",
-    "highlights": 0.628
+    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoMAA8AA4BaJYwC7AEO9rriNsAA/t7eawX5jwtrP7PtGT4gWi/DDiQLwPOdPsazsAA=",
+    "highlights": 0.68
   },
   "/images/photos/crack-seepage-stains-wide.webp": {
     "width": 2400,
     "height": 1350,
-    "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoMAAcAA4BaJZQC7ADc5pSQAP7fJOcp7tHLccQwGYw9WqJMHBvXAAAA",
-    "highlights": 0.606
+    "blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACQAQCdASoMAAcAA4BaJZwAAudZf/AA/udWhppA00agloqnV94luhjhH+AAAA==",
+    "highlights": 0.66
   },
   "/images/photos/crack-seepage-stains.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoMAAkAA4BaJZQC7ADheWG1AAD+38Mf0bpd9oK4cvd214ms/e7PqBAA",
-    "highlights": 0.626
+    "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAQCdASoMAAkAA4BaJZQC7AEPSXvE6hAA/ueNh6foMG+DW+9r2xqqYqKQ3rgA",
+    "highlights": 0.677
   },
-  "/images/photos/damp-peeling-wall.webp": {
+  "/images/photos/exterior-wall-parapet.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoMAAkAA4BaJZwAAjO/Q1EAAP6RXnzCKsCfX3czAic1WKnbW+ch6oGy4ZWruFvGQGXjnKvz6oSum4igAAA=",
-    "highlights": 0.61
+    "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoMAAkAA4BaJZACdAELWpNqgAD+kJKvGPyV8RQapSlWcFHAD3tFUjAA",
+    "highlights": 0.639
   },
   "/images/photos/industrial-roof-aerial.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMAAkAA4BaJQBOgCFN2aLpMLAA4n+6M6goG+cydBz8YvyJJHeX/yHLHhepusBiJQXrZWCVegphox5W8lpAAA==",
-    "highlights": 0.639
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAAkAA4BaJZQCdAEKuWYqkwAA+X2LIQ0wZwyGD4JX92l27jpo0kIzmOtAl4dmJusnxfNbXudIevzXwAA=",
+    "highlights": 0.689
   },
   "/images/photos/leaking-pipe-joint.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoMAAkAA4BaJZQCdADcoBqFhgAA/Xjjyfx3/WfYCwuWXvdCeh6cnqNoyn+gCWjg8L/RBhcp9G1fOMdxL3GkAA==",
-    "highlights": 0.294
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAAkAA4BaJZwAAl3e3t56hgAA+yOhwNdx9Z+hk/uIA+33LldVdb/Atlf2Pa22YOMjKAR6flIpgo49cMDlfcAA",
+    "highlights": 0.318
+  },
+  "/images/photos/mumbai-glass-offices.webp": {
+    "width": 1600,
+    "height": 1199,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQAgCdASoMAAkAA4BaJZwAEPm8VrzY5JcYeIAA+ka2BCBbMl/Lm2I7YutHZPFWXytTx2JdXRsF0/efkqrJAfYySfAd4ycLDe4sNR5lBV2wWA8AAAA=",
+    "highlights": 0.751
   },
   "/images/photos/mumbai-housing-society.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoMAAkAA4BaJYwC7AYq/ZotbKTAAPysNci6H+gthPiIl8bTM6Kte8DyCjLgBMB5v7RcHDHqVID4bJnhmhjiG0NWO7jufbUSy6AAAA==",
-    "highlights": 0.642
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoMAAkAA4BaJZwAD4otIcNoAAD8smVk4yn5zst8TIdkhIrXi3mNV0ns3hA2rM8esZQ3xElwTOG6xpOliC9rbrnfdZKlg2QA",
+    "highlights": 0.69
   },
   "/images/photos/mumbai-monsoon-skyline-portrait.webp": {
     "width": 1280,
     "height": 1599,
-    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoMAA8AA4BaJYwCdADZewriAAD+xx5Qr6nVlXNdHgI8KdEVEZX/Voyh3By9xKzn2sK7C6D3zTgAAA==",
-    "highlights": 0.429
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoMAA8AA4BaJYwCdAEedFIlvBAA/uCkN2//ZAfBBUkNpvdLl/OMJhTmz++2ti8AqwsKDWFdhdB8NEwAAAA=",
+    "highlights": 0.477
   },
   "/images/photos/mumbai-monsoon-skyline.webp": {
     "width": 2400,
     "height": 1350,
-    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAQCdASoMAAcAA4BaJZwCdADz5zglAAD8dwl3c9nVhT0wmXvsAifagmT0ByLTX0AAAA==",
-    "highlights": 0.342
+    "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAQAgCdASoMAAcAA4BaJZQCdAD1fRzccDAAAPyLe/ktCiago/B8Z5imAnjEOI0vJfWiAAAA",
+    "highlights": 0.379
   },
   "/images/photos/mumbai-office-towers.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoMAAkAA4BaJbACdAD8ZMKiI5jgAP2UoVlf/puvjtMEzL7+7jQN0xZNvJmtOEHYVYHU6KaMdkiFiGJYP/XXjO5IAAA=",
-    "highlights": 0.485
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoMAAkAA4BaJbACdAD8Y9yHrHAA/ZShWV/+vPicuAjLyRMVs7/a8Ux7xqWyg11vPndu5GG9r2e7PkBJJrsuAAAA",
+    "highlights": 0.529
   },
   "/images/photos/mumbai-society-building.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoMAAkAA4BaJQBOgCHMYvFAAMpB0zBbHVFU+3P+XfVudqr40xFI42Y4gesnIeNCSMHDS2qZnXEaiYFBg/QL+cAA",
-    "highlights": 0.453
+    "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoMAAkAA4BaJZQC7AEOYxd2AADdB82kojp8xfqsPiyaco5yeMCUM54/CUUjyzmP5AKQ206W1/Vx/SjmKlaoOvKAAAA=",
+    "highlights": 0.501
   },
   "/images/photos/mumbai-towers-crane.webp": {
     "width": 1600,
     "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoMAAkAA4BaJQBOgBsy4pSAAP7q6eun2A+Ddqc4I65SMNbPLhkrSAR1+uPUkHd+rbcJSpfMTkcAAA==",
-    "highlights": 0.596
-  },
-  "/images/photos/plans-tape-helmet.webp": {
-    "width": 1600,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoMAAkAA4BaJQBWABuVp07CAAD13HzeUKzwX/Cvub6/huQpXUGASdAJfdFL1LUq+92CN0UDYx4vc2RAAAA=",
-    "highlights": 0.618
-  },
-  "/images/photos/site-plans-level-helmet.webp": {
-    "width": 1600,
-    "height": 1200,
-    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAQCdASoMAAkAA4BaJaQAAk4x8AD+WydwE9P0DMzWOV2HfFEuznnRJAA3CHu07g9r7ZGk87jLRazUP9DLyAAA",
-    "highlights": 0.776
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoMAAkAA4BaJYwCdH8AF8NVwl2AAP7tquFtGkhqCxtXRucM1dQvLhyRiotAtv2jsjgcf3IeHxRAAA==",
+    "highlights": 0.654
   },
   "/images/photos/terrace-water-tanks-portrait.webp": {
     "width": 1280,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACwAQCdASoMAA8AA4BaJZwAAejxUq+EAPzUx6Eu00GgLOHxD/+3FaUAn1IFvR9uB9TBRmxfXSvusAAA",
-    "highlights": 0.44
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACwAQCdASoMAA8AA4BaJaQAAejxPd8AAPzXqeaoyTI+0C9GLgEzI6oiXO/AovueBaqHuWHvAY/r1dKAAAA=",
+    "highlights": 0.489
   },
   "/images/photos/terrace-water-tanks-wide.webp": {
     "width": 2400,
     "height": 1350,
-    "blurDataURL": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoMAAcAA4BaJZwAAqv1KAAAx0ZtK8ggqS+FKHok6Bid9CgA",
-    "highlights": 0.426
+    "blurDataURL": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoMAAcAA4BaJaQAAp+gZRAA2tbwyspvUdNdieXL6mLWlAAA",
+    "highlights": 0.473
   },
   "/images/photos/terrace-water-tanks.webp": {
     "width": 1800,
     "height": 1350,
-    "blurDataURL": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoMAAkAA4BaJZwAAvwMvHOkANn+HdLqy8eve8s02f92svAA",
-    "highlights": 0.432
+    "blurDataURL": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoMAAkAA4BaJZwAAj0eFgAA9yC8HzCa3j1vGufNoVKdsAAA",
+    "highlights": 0.481
+  },
+  "/images/photos/warehouse-metal-roof.webp": {
+    "width": 1600,
+    "height": 1200,
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAAAwAgCdASoMAAkAA4BaJbACdGuAt/8Cgrq6gADqfvZNgK4XR4WpOUa/xZi25BpkwzwJSY8J4Wi9BK0AAAA=",
+    "highlights": 0.626
   }
 }

@@ -1397,3 +1397,19 @@ const delhiAreas: Area[] = [
 ];
 
 export const areas: Area[] = [...mumbaiAreas, ...delhiAreas];
+
+/**
+ * The eight areas linked from the footer: one or two per zone, the rest are a
+ * click away on /service-areas. Every area page also stays linked from the
+ * areas index, the service pages and its neighbours' "Nearby areas".
+ */
+export const footerAreas = [
+  "santacruz",
+  "andheri",
+  "bandra-khar",
+  "powai",
+  "kurla-ghatkopar-chembur",
+  "dadar-worli",
+  "thane",
+  "navi-mumbai",
+];

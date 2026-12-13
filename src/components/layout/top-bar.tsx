@@ -1,11 +1,11 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { site } from "@/config/site";
 import { trackAttrs } from "@/lib/analytics";
 import { whatsappMessage, whatsappUrl } from "@/lib/whatsapp";
 import { Container } from "./container";
 
-/** Desktop-only utility bar above the header; scrolls away with the page. */
+/** Desktop-only utility bar above the header (office, region, urgent line, WhatsApp); scrolls away with the page. */
 export function TopBar() {
   const { address } = site.contact;
   return (
@@ -41,12 +41,6 @@ export function TopBar() {
               </a>
             </li>
           ) : null}
-          <li>
-            <a href={`mailto:${site.contact.email}`} className="flex items-center gap-2 hover:text-white">
-              <Mail className="size-4" aria-hidden="true" />
-              {site.contact.email}
-            </a>
-          </li>
           <li>
             <a
               href={whatsappUrl(whatsappMessage())}

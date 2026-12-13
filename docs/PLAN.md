@@ -10,6 +10,7 @@ Companion to `docs/website-build-prompt.md` (the original brief). This file reco
 - **Phase 6 (October 2026)** added the website assistant, a chat that answers from the site's own content at no running cost (see "Website assistant").
 - **Phase 7 (October 2026)** connected the enquiry form to the ERP's lead API (see "Lead API").
 - **Phase 8 (October 2026)** was an SEO and Core Web Vitals pass over the indexable build (see "SEO pass").
+- **Phase 9 (December 2026)** started the redesign planned in `docs/REDESIGN.md`. Its Phase 1 rebuilt Home, the service pages and Contact, and added confirmed facts from the company profile (see "Redesign (phase 9)").
 
 ## Business facts
 
@@ -23,6 +24,9 @@ Confirmed and used as-is (`src/config/site.ts`):
 | Office | S-9, Adarsh Apartment, 7th Rd, Sen Nagar, Santacruz East, Mumbai, Maharashtra 400055 |
 | Market | Mumbai, Thane and Navi Mumbai — India, Indian English, sq ft, monsoon |
 | Inspection | Free ("Get Free Inspection" was requested as a CTA) |
+| Warranty | 10-year workmanship warranty (company profile, December 2026; the terms per service are still to come) |
+| Experience | 58+ years of waterproofing with the sister concerns, 500+ projects, 100+ clients (company profile) |
+| Specialism | Chemical and conventional waterproofing; material brands named as text only (company profile) |
 
 Everything else is either `null` (hidden until provided — hours, response-time promise, year founded, map pin) or flagged `placeholder: true` (hidden on the live site). `pendingFacts` lists both; the ones marked `blocksLaunch` still affect what visitors see and need confirming (`npm run check:content`).
 
@@ -105,7 +109,7 @@ Requested: derive the colours from the logo, remove what was left of the old the
 
 ## Our clients (phase 5)
 
-The owner supplied 31 clients for an "Our clients" / "Trusted by" section on the home page.
+The owner supplied 31 clients for an "Our clients" / "Trusted by" section on the home page. *Phase 9 moved the full wall to Our work (`/projects`) and put a strip of ten logos under the home hero; see "Redesign (phase 9)".*
 
 - **Placement:** straight after Services ("what we do", then "who we've done it for"), before Built for Mumbai. It's white between the concrete Services section and the navy Mumbai section, so the alternating rhythm holds without changing any other section.
 - **Presentation:** a hairline-divided grid of equal tiles (six columns on wide screens, five on laptops, three on tablets, two on phones). Clients with a reliable logo show it in greyscale, sized by optical weight rather than by box (a square emblem and a 5:1 lockup look equally prominent), with its own colours on hover. Everyone else is set as a wordmark in the heading face (uppercase, muted ink, navy on hover), so the two kinds of tile read as one set. No autoplay marquee, which the brief rules out (§5) and which would add motion further down an already moving page.
@@ -124,6 +128,8 @@ The owner supplied 31 clients for an "Our clients" / "Trusted by" section on the
 - **Tests:** unit tests catch duplicate clients, the company listing itself and broken logo references; an e2e test checks every client appears and the phone collapse/expand; the site-wide image scan covers the logos.
 
 ## Home hero slideshow (phase 3)
+
+*Retired in phase 9 (redesign decision 3): the home hero now shows one photo, the first in `src/content/hero.ts`, with the others kept as alternatives. The notes below record how the slideshow worked.*
 
 Requested in phase 3; a deliberate change from the brief, which ruled out autoplay carousels (§5) and carousel libraries (§11). It's built in-house (no dependency) and designed around the reasons that rule exists:
 
@@ -249,6 +255,29 @@ Decisions:
 
 Verification: `npm run lint` and `npm run typecheck` clean; 122 unit tests pass; `npm run test:e2e`: 157 passed, 33 skipped by design. Page fingerprints matched across two builds and between a production build and a localhost build with indexing off, and editing one area's intro flagged only that area's page. A crawl of the indexable build found 39 pages with no duplicate titles or descriptions, every description at most 165 characters, a share image on every page, no JSON-LD errors and 73 internal links, all returning 200. Lighthouse (mobile) with DevTools throttling: LCP 1.6–1.9 s (home 2.1 → 1.9 s, home page weight 1,046 → 756 KiB), TBT about 0, CLS about 0. With simulated throttling, Performance went from 84 to 90 on the home page, 86 to 93 on About and 89 to 93 on Services, with the rest unchanged within noise. Accessibility, Best Practices and SEO score 100 on every page. Simulated LCP on localhost (3.1–3.7 s) overstates the real figure: every script finishes before first paint locally, so the simulation counts them as LCP dependencies.
 
+## Redesign (phase 9)
+
+Phase 0 (`docs/REDESIGN.md`) was approved with the recommendations in its §10, except `/how-we-work`, which moves to Phase 2. Phase 1 is on the `redesign/phase-1` branch; `docs/REDESIGN.md` §17 records what was built, the before and after screenshots, the facts taken from the company profile and the deviations from the plan. The changes that reverse or adjust earlier phases:
+
+- **The hero slideshow is retired** (reverses phase 3): one photo, no controls. On phones the photo is a band above the text; on wide screens it's full bleed behind the text and the form.
+- **The phone form left the home hero** (reverses phase 3): it's in the closing band, beside the five most-asked questions, and on `/contact`. Desktop keeps the slim form in the hero.
+- **The client wall moved to Our work** (adjusts phase 5): the home page has a strip of ten logos with the confirmed figures and recent projects; "Projects" is labelled "Our work" everywhere, at the same URL.
+- **The warranty is confirmed.** The company profile states a 10-year workmanship warranty, so it's shown site-wide, and the honesty guards (`e2e/live-content.spec.ts`, `e2e/chat.spec.ts`) no longer treat "10-year" as a sample. They still fail on the sample per-service terms ("Up to N years", "Written warranty"), which stay hidden until the owner sends them.
+- **The website assistant knows the new facts:** the warranty, the years of experience with the sister concerns, the projects and clients, and the materials and brands.
+- **Private details stay out:** the profile's team phone numbers and emails, contract values and site contacts aren't used. Team members appear by name and role only, pending their consent (a launch blocker).
+
+Phases 2–4 followed on the same branch without a pause, at the owner's request; `docs/REDESIGN.md` §18 records what was built, the before and after sheets for every template, the page heights and the deviations. The changes that adjust earlier phases or rules:
+
+- **`/how-we-work` is live** (Phase 2): the four stages, the housing-society block and the related FAQs, linked from the header, footer, sitemap and every process strip. The top navigation has six items; Reviews moved into the Our work menu with the gallery (both still hidden on the live site until real).
+- **One grade for all stock** (Phase 3): `scripts/stock-photos.mjs` gives every stock photo the same grade (navy-leaning shadows, neutral highlights, slightly lower saturation). The Pexels licence allows editing, and each credit still links the original.
+- **Photos replaced or retired** (Phase 3): four new ones (basement car park, external wall and parapet, glass office facade, warehouse roof), each checked at full size for people. The hard-hat-on-plans pair, the peeling plaster and the 4:3 wet car park are retired. No photo appears on more than one template.
+- **Diagram heroes** (Phase 3): crack repair and leak detection show their system drawing in the hero until the owner's photos arrive (`heroVisual: "diagram"` in `src/content/services.ts`).
+- **Home length** (Phase 4): 7,998 px on desktop and 11,000 px at 390 px, within the redesign's targets, with no content cut.
+- **The drawing-name e2e check** reads the label text of every drawing and computes the accessible name of the visible ones (drawings hidden on phones are checked by the desktop run).
+- **`eslint.config.mjs` ignores `.claude/**`**: locally installed agent skill kits, not site code.
+
+Verification (phase 9, at handover): `npm run lint` and `npm run typecheck` clean; 145 unit tests pass; `npm run test:e2e`: 173 passed, 35 skipped by design. Lighthouse (mobile, simulated throttling, local build): Performance 88–92 on the home page over three runs and 89–96 on nine other templates; Accessibility 100 on every page tested; Best Practices 100 except Our work (96: a client logo hidden on phones whose resized copy is a fraction of a pixel off its aspect ratio); SEO 69 only because indexing is blocked; CLS 0. `npm run check:content` exits with the eight launch blockers.
+
 ## Images (phase 2)
 
 - **No people anywhere.** Every photo was checked at full resolution for small figures on balconies, rooftops and streets; three candidates were dropped and the hero was cropped above a road. The illustration generator's figure drawings and the people/hands icons were removed. `e2e/images.spec.ts` fails if any page shows an image outside the reviewed manifest.
@@ -282,6 +311,11 @@ Unchanged. Runtime: `next`, `react`, `lucide-react`, `react-hook-form`, `@hookfo
 14. **Logo traced from a PNG** (phase 3) — the vector files are a faithful trace of the supplied image, not the designer's originals. Replace them if the original artwork turns up.
 15. **Primary CTA is blue, not amber** (phase 4) — the brief (§5) reserved amber for the primary CTA. The owner asked for a palette drawn from the logo with the old theme's colours removed, so the CTA uses the logo's wave blue. It stays the only `wave-600` fill on the page, and it's the most saturated element on white sections, so it still stands out.
 16. **A chat widget** (phase 6) — the brief didn't include one. It follows the brief's persistent-CTA rules (appears after the hero, never covers the hero's CTAs, clear of the quick-contact bar) and its honesty rules (answers only from confirmed content; see "Website assistant").
+17. **One hero photo instead of the slideshow** (phase 9) — the owner approved the redesign's recommendation, which reverses item 13.
+18. **Company profile facts used as confirmed** (phase 9) — the 10-year workmanship warranty, 58 years with the sister concerns, 500+ projects, 100+ clients, the material brands (as text) and a selected project record. The profile is the owner's own document; the warranty terms, team consent and the address form are still launch blockers (`npm run check:content`).
+19. **Material brand names without logos** (phase 9) — manufacturers' logos need their permission, so the brands are named in text only.
+20. **Diagram heroes on two service pages** (phase 9) — no people-free stock shows a sealed crack or a leak test without hands, so crack repair and leak detection lead with their system drawing until the owner's photos arrive.
+21. **Bathroom hero stays the floor drain** (phase 9) — the redesign planned the finished tiled corner, but that photo is on the home "Flats & bungalows" tile, and no photo may appear on two templates.
 
 ## Verification at handover (phase 2)
 

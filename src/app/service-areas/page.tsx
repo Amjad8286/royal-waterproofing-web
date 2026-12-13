@@ -1,11 +1,12 @@
-import { MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/layout/section";
-import { SectionHeading } from "@/components/layout/section-heading";
+import { SectionHeader } from "@/components/layout/section-header";
 import { ZoneMap } from "@/components/media/zone-map";
-import { CTASection } from "@/components/sections/cta-section";
+import { ClosingBand } from "@/components/sections/closing-band";
 import { HeroSection } from "@/components/sections/hero-section";
-import { AreaLinks } from "@/components/sections/service-area-section";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { cta, site } from "@/config/site";
 import { getAreas, getFormOptions } from "@/lib/content";
 import { buildMetadata, withCity, withCta } from "@/lib/seo";
@@ -17,12 +18,15 @@ export const metadata = buildMetadata({
   path: "/service-areas",
 });
 
+const zoneId = (zone: string) => `zone-${zone.replace(/\W+/g, "-").toLowerCase()}`;
+
 export default async function ServiceAreasPage() {
   const [areas, formOptions] = await Promise.all([getAreas(), getFormOptions()]);
   const zones = Array.from(new Set(areas.map((area) => area.zone))).map((zone) => ({
     name: zone,
     areas: areas.filter((area) => area.zone === zone),
   }));
+  const footprint = site.market.projectFootprint;
 
   return (
     <>
@@ -31,53 +35,72 @@ export default async function ServiceAreasPage() {
         breadcrumbs={[{ name: "Service areas", href: "/service-areas" }]}
         eyebrow="Service areas"
         title={`Waterproofing across ${site.market.serviceRegion}`}
-        intro={`From our office in ${site.contact.address.locality} we cover ${site.market.serviceRegion}. Pick your area to see the problems we come across most often there.`}
+        intro={`From our office in ${site.contact.address.locality} we cover ${areas.length} areas in ${zones.length} zones. Pick yours to see the problems we come across most often there.`}
+        cta={{ whatsappText: whatsappMessage(), location: "areas-hero" }}
+        aside={
+          <figure className="mx-auto max-w-md rounded-md border border-concrete-300 bg-white p-3 shadow-card sm:p-4 lg:max-w-none">
+            <ZoneMap />
+            <figcaption className="mt-3 px-1 text-small text-ink-muted">
+              Schematic, not to scale. Our office is in {site.contact.address.locality}.
+            </figcaption>
+          </figure>
+        }
       />
 
       <Section labelledBy="areas-list-title">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
-          <div>
-            <SectionHeading id="areas-list-title" eyebrow={`${areas.length} areas · ${zones.length} zones`} title="Choose your area" />
-            <div className="mt-8 space-y-8">
-              {zones.map((zone) => (
-                <section key={zone.name} aria-labelledby={`zone-${zone.name.replace(/\W+/g, "-").toLowerCase()}`}>
-                  <h3
-                    id={`zone-${zone.name.replace(/\W+/g, "-").toLowerCase()}`}
-                    className="mb-3 text-xs font-bold uppercase tracking-wider text-ink-subtle"
-                  >
-                    {zone.name}
-                  </h3>
-                  <AreaLinks areas={zone.areas} showZone={false} />
-                </section>
-              ))}
-            </div>
-            <div className="mt-8 flex flex-col gap-4 rounded-sm border border-dashed border-concrete-400 p-5 sm:flex-row sm:items-center sm:justify-between">
-              <p className="flex items-start gap-2 text-[0.9375rem] text-ink-muted">
-                <MessageCircle className="mt-0.5 size-5 shrink-0 text-royal-700" aria-hidden="true" />
-                <span>
-                  <strong className="font-semibold text-navy-900">Not listed?</strong> Ask us — larger jobs can often be arranged further afield.
-                </span>
-              </p>
-              <Button href={whatsappUrl(whatsappMessage())} variant="outline" size="sm" className="shrink-0" track={{ event: "whatsapp_click", location: "areas-index" }}>
-                Ask on WhatsApp
-              </Button>
-            </div>
+        <SectionHeader variant="split" id="areas-list-title" title="Choose your area" intro="Each page covers a cluster of neighbouring localities, with the problems we see most there." />
+        <div className="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+          {zones.map((zone) => (
+            <section key={zone.name} aria-labelledby={zoneId(zone.name)} className="border-t-2 border-navy-900 pt-5">
+              <h3 id={zoneId(zone.name)} className="text-h4">
+                {zone.name}
+              </h3>
+              <ul className="hairline-rows mt-3">
+                {zone.areas.map((area) => (
+                  <li key={area.slug}>
+                    <Link href={`/service-areas/${area.slug}`} className="group block py-3.5">
+                      <span className="flex items-center justify-between gap-3 font-semibold text-navy-900 group-hover:text-royal-700">
+                        <span className="underline-offset-4 group-hover:underline">{area.name}</span>
+                        <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-royal-700 transition-transform group-hover:translate-x-0.5" />
+                      </span>
+                      {area.commonProblems[0] ? (
+                        <span className="mt-1 block text-small text-ink-muted">{area.commonProblems[0].problem}</span>
+                      ) : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+
+        <div className="mt-14 grid gap-6 rounded-md bg-concrete-100 p-6 sm:p-8 lg:mt-16 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className="lg:col-span-8">
+            <h2 className="text-h3">Don&apos;t see your area?</h2>
+            <p className="mt-2 max-w-2xl text-ink">
+              Ask us. Larger jobs can often be arranged further afield.
+              {footprint.length > 0 ? ` Our projects have also taken us to ${footprint.slice(0, -1).join(", ")} and ${footprint.at(-1)}.` : null}
+            </p>
           </div>
-          <figure className="self-start rounded-sm border border-concrete-300 bg-white p-4 lg:sticky lg:top-28">
-            <ZoneMap className="mx-auto max-w-sm" />
-            <figcaption className="mt-3 text-sm text-ink-subtle">
-              Schematic of the areas we cover (not to scale). Our office is in {site.contact.address.locality}.
-            </figcaption>
-          </figure>
+          <div className="lg:col-span-4 lg:justify-self-end">
+            <Button
+              href={whatsappUrl(whatsappMessage())}
+              variant="whatsapp-outline"
+              icon={<WhatsAppIcon className="size-5" />}
+              track={{ event: "whatsapp_click", location: "areas-index" }}
+            >
+              Ask on WhatsApp
+            </Button>
+          </div>
         </div>
       </Section>
 
-      <CTASection
+      <ClosingBand
         title={`${cta.contactHeading.replace(/^./, (c) => c.toUpperCase())} near you`}
         intro={`Choose your area in the form and we'll arrange a visit. ${cta.quoteNote}`}
         formOptions={formOptions}
         whatsappText={whatsappMessage()}
-        location="areas-cta"
+        location="areas-closing"
       />
     </>
   );

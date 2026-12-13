@@ -549,6 +549,8 @@ export const services: Service[] = [
     intro:
       "Cracks in walls, ceilings, terraces or slabs let water in and get worse every season. We work out what kind of crack it is, then seal it with a material that suits how it moves.",
     image: "service-crack-repair",
+    // The only stock photos show the problem, so the hero shows the system until your own photo arrives.
+    heroVisual: "diagram",
     keyFacts: {
       duration: { value: "1–3 days for most homes", placeholder: true },
       warranty: { value: "Up to 3 years on sealed cracks", placeholder: true },
@@ -674,6 +676,8 @@ export const services: Service[] = [
     intro:
       "A damp patch you can't explain, a leak that survived earlier repairs, or a dispute about whose flat it's coming from? We trace the water with non-invasive tests, show you the evidence, then repair the source.",
     image: "service-leak-detection",
+    // The only stock photos show the problem, so the hero shows the system until your own photo arrives.
+    heroVisual: "diagram",
     keyFacts: {
       duration: { value: "Usually diagnosed in one visit", placeholder: true },
       warranty: { value: "Repairs carry a written warranty", placeholder: true },

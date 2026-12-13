@@ -21,10 +21,10 @@ Read `docs/website-build-prompt.md` (the brief) and `docs/PLAN.md` (decisions an
 ## Images
 - No people anywhere: no workers, staff, customers, hands or human figures — not in photos, illustrations or icons. Use buildings, surfaces, materials, tools and Mumbai architecture. Check stock photos at full size for small figures on balconies, rooftops and streets before adding them. The one exception is a client's own logo, shown unaltered on the client wall (e.g. SVKM's emblem).
 - Client logos are third-party trademarks: add one only for a confirmed client, from an official source, with permission, recorded in `source`. Clients without a reliable logo are shown by name — never guess a logo for an ambiguous name.
-- Every image goes through `SiteImage` and the manifest in `src/content/images.ts`. Stock photos carry a `credit`, are downloaded and cropped by `scripts/stock-photos.mjs`, and are never presented as the company's own work. `e2e/images.spec.ts` fails if a page shows an image that isn't in the manifest.
+- Every image goes through `SiteImage` and the manifest in `src/content/images.ts`. Stock photos carry a `credit`, are downloaded, cropped and given the shared grade (navy-leaning shadows, neutral highlights) by `scripts/stock-photos.mjs`, and are never presented as the company's own work. The owner's own photos skip the grade. No photo appears on more than one template. `e2e/images.spec.ts` fails if a page shows an image that isn't in the manifest.
 - Run `npm run images:meta` after adding files to `public/images/` (it also records each photo's highlight brightness, which the home hero uses to even out its photos).
 - The logo is `Logo` (`src/components/ui/logo.tsx`) over the SVGs in `public/images/brand/`; never re-create it in code. The app icon is `src/app/icon.svg` (the logo's "R" over its two waves, composed for a square tile, not cropped from the logo); run `npm run brand:icons` after changing it.
-- Home hero slides are content in `src/content/hero.ts`: each needs a 16:9 photo and a 4:5 portrait crop of it, both in the manifest.
+- The home hero shows the first photo in `src/content/hero.ts` (the slideshow was retired in the redesign; the others are alternatives). Each needs a 16:9 photo and a 4:5 portrait crop of it, both in the manifest.
 
 ## Code
 - Server Components by default; `"use client"` only for interactive leaves. Client components must not import `@/lib/content` (it pulls all content into the bundle). Pass data or pre-rendered nodes as props instead.

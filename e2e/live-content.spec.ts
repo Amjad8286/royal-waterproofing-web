@@ -23,13 +23,17 @@ test.describe("live site content", () => {
       "to be confirmed",
       "in your area",
       "Google reviews", // the sample rating
-      "10-year",
+      // Per-service warranty terms are still samples. (The company-wide 10-year workmanship
+      // warranty is confirmed by the company profile, so "10-year" itself is no longer a sign of one.)
       "Written warranty",
+      "carry a written warranty",
       "working hours", // the unconfirmed call-back promise
     ];
     for (const route of allRoutes) {
       const html = await (await request.get(route)).text();
       for (const text of forbidden) expect(html.includes(text), `${route} contains "${text}"`).toBe(false);
+      // Sample per-service terms: "Up to 10 years, by system", "Up to 7 years on full re-waterproofing"…
+      expect(html, `${route} shows a sample warranty term`).not.toMatch(/Up to \d+ years/);
     }
   });
 

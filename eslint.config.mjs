@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Locally installed agent skills (design kits and their helper scripts), not site code.
+    ".claude/**",
   ]),
 ]);
 

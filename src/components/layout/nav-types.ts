@@ -1,3 +1,4 @@
+import type { LayerKind } from "@/content/systems";
 import type { IconName } from "@/types/content";
 
 /** Serialisable navigation data passed from the server layout to client nav components. */
@@ -6,6 +7,8 @@ export interface NavService {
   name: string;
   summary: string;
   icon: IconName;
+  /** The service's system section as layer kinds for the menu thumbnail; null for leak detection (tests, not layers). */
+  thumb: LayerKind[] | null;
 }
 
 export interface NavGroup {

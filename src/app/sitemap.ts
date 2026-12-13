@@ -46,10 +46,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   return [
-    entry("/", heroSlides.map((slide) => slide.image)),
+    entry("/", heroSlides.slice(0, 1).map((slide) => slide.image)),
     entry("/services"),
     entry("/contact"),
     entry("/projects"),
+    entry("/how-we-work"),
     entry("/service-areas"),
     ...(available.reviews ? [entry("/reviews")] : []),
     ...(available.gallery ? [entry("/gallery", gallery.flatMap((item) => [item.image, item.before, item.after]))] : []),

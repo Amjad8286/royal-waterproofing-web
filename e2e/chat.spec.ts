@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { site } from "../src/config/site";
 import { chatWidget } from "../src/content/chat";
 
 /**
@@ -113,9 +114,13 @@ test.describe("chat API", () => {
       const response = await request.post("/api/chat", { data: { question } });
       expect(response.ok(), question).toBe(true);
       const body = JSON.stringify(await response.json());
-      for (const claim of ["10-year", "Written warranty", "working hours", "4.9", "127", "750+"]) {
+      // "10-year" isn't on this list any more: the company-wide 10-year workmanship warranty is
+      // confirmed by the company profile (December 2026). The per-service terms are still samples.
+      for (const claim of ["Written warranty", "Up to 10", "working hours", "4.9", "127", "750+"]) {
         expect(body.includes(claim), `${question} → ${claim}`).toBe(false);
       }
+      expect(body, `${question} → a sample warranty term`).not.toMatch(/Up to \d+ years/);
+      if (question === "Do you give a warranty?") expect(body, question).toContain(site.warranty.statement);
     }
   });
 

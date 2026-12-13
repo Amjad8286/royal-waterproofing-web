@@ -67,8 +67,6 @@ describe("website assistant: answers from the site's content", () => {
     "What's the weather tomorrow?",
     "Who won the cricket match?",
     // Not confirmed yet, so not on the live site: the assistant must not guess.
-    "Do you give a warranty?",
-    "How many years of experience do you have?",
     "What is your Google rating?",
     "Do you have reviews?",
   ])("doesn't guess: %s", async (question) => {
@@ -76,6 +74,21 @@ describe("website assistant: answers from the site's content", () => {
     expect(reply.kind).toBe("fallback");
     expect(reply.text).toContain(site.contact.phone.display);
     expect(reply.actions).toEqual(["call", "whatsapp"]);
+  });
+
+  it("states the confirmed company facts from the company profile, in the content's words", async () => {
+    const warranty = await ask("Do you give a warranty?");
+    expect(warranty.kind).toBe("answer");
+    expect(warranty.text).toContain(site.warranty.statement);
+
+    const experience = await ask("How many years of experience do you have?");
+    expect(experience.kind).toBe("answer");
+    expect(experience.text).toContain(`${site.experience.years} years`);
+    expect(experience.text).toMatch(/sister concerns/);
+
+    const materials = await ask("Which brands of materials do you use?");
+    expect(materials.kind).toBe("answer");
+    expect(materials.text).toContain("Fosroc");
   });
 
   it("handles greetings, thanks and requests for a person", async () => {
@@ -99,7 +112,7 @@ function sampleText() {
   return [
     ...stats.filter((stat) => stat.placeholder).flatMap((stat) => [`${stat.value}${stat.suffix}`, stat.label]),
     ...(site.rating.placeholder ? [String(site.rating.average), `${site.rating.count} reviews`] : []),
-    ...(site.warranty.placeholder ? [site.warranty.headline, site.warranty.upTo.value] : []),
+    ...(site.warranty.placeholder ? [site.warranty.headline] : []),
     ...processSteps.flatMap((step) => (step.timing?.placeholder ? [step.timing.value] : [])),
     ...certifications.filter((item) => item.placeholder).map((item) => item.title),
     ...services.flatMap((service) => [

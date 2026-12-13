@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import { ArrowRight, ChevronDown, Phone } from "lucide-react";
+import { MiniCutawayDrawing } from "@/components/illustrations/mini-cutaway";
+import { SystemThumb } from "@/components/illustrations/system-thumb";
 import { Button } from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
 import { cta, site } from "@/config/site";
 import { trackAttrs } from "@/lib/analytics";
@@ -13,18 +14,28 @@ import { cn } from "@/lib/utils";
 import { Container } from "./container";
 import { MobileNav } from "./mobile-nav";
 import type { NavAvailability, NavGroup } from "./nav-types";
+import { usePastHero } from "./use-past-hero";
 
 type MenuId = "services" | "projects";
 type NavLink = { label: string; href: string; menu?: MenuId; matches?: string[] };
 
-/** Top-level links. Optional pages (gallery, reviews) only appear once they have real content. */
+/**
+ * Six top-level links at most. "Our work" opens a menu once the gallery or
+ * reviews have real content, so those pages never add a seventh.
+ */
 function navLinks(available: NavAvailability): NavLink[] {
   return [
     { label: "Services", href: "/services", menu: "services" },
-    { label: "Projects", href: "/projects", menu: available.gallery ? "projects" : undefined, matches: ["/projects", "/gallery"] },
+    // "Our work" is the label; the URL stays /projects (indexed, so no redirect needed).
+    {
+      label: "Our work",
+      href: "/projects",
+      menu: available.gallery || available.reviews ? "projects" : undefined,
+      matches: ["/projects", "/gallery", "/reviews"],
+    },
+    { label: "How we work", href: "/how-we-work" },
+    { label: "Service areas", href: "/service-areas" },
     { label: "About", href: "/about" },
-    { label: "Service Areas", href: "/service-areas" },
-    ...(available.reviews ? [{ label: "Reviews", href: "/reviews" }] : []),
     { label: "Contact", href: "/contact" },
   ];
 }
@@ -35,11 +46,14 @@ export function Navbar({ groups, available }: { groups: NavGroup[]; available: N
     {
       href: "/projects",
       label: available.caseStudies ? "Projects & case studies" : "Our work",
-      description: "The buildings we waterproof and how each kind of job is run.",
+      description: "Who we've worked for, and a record of recent projects.",
     },
-    { href: "/gallery", label: "Photo gallery", description: "Before-and-after photos from finished jobs." },
+    ...(available.gallery ? [{ href: "/gallery", label: "Photo gallery", description: "Before-and-after photos from finished jobs." }] : []),
+    ...(available.reviews ? [{ href: "/reviews", label: "Reviews", description: "What customers say after the job." }] : []),
   ];
   const pathname = usePathname();
+  // One primary button per screen: while the hero's own CTA is on screen, the header's is outlined.
+  const pastHero = usePastHero(pathname);
   const [open, setOpen] = useState<MenuId | null>(null);
   const [condensed, setCondensed] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -84,6 +98,8 @@ export function Navbar({ groups, available }: { groups: NavGroup[]; available: N
   };
   const isActive = (link: NavLink) =>
     (link.matches ?? [link.href]).some((m) => pathname === m || pathname.startsWith(`${m}/`));
+  // Home, large screens: the header sits over the hero photo, transparent, until the page scrolls or a menu opens.
+  const overHero = pathname === "/" && !condensed && open === null;
 
   // Hover intent for mouse users only; touch and keyboard use the button.
   const hoverOpen = (menu: MenuId) => (event: PointerEvent) => {
@@ -109,8 +125,9 @@ export function Navbar({ groups, available }: { groups: NavGroup[]; available: N
       <header
         ref={headerRef}
         className={cn(
-          "sticky top-0 z-40 border-b bg-white transition-shadow duration-200",
+          "sticky top-0 z-40 border-b bg-white transition-[background-color,border-color,box-shadow] duration-200",
           condensed ? "border-concrete-300 shadow-header" : "border-concrete-200",
+          overHero && "header-over-hero lg:border-transparent lg:bg-transparent",
         )}
       >
         <Container
@@ -122,8 +139,9 @@ export function Navbar({ groups, available }: { groups: NavGroup[]; available: N
           <Link href="/" aria-label={`${site.name} — home`} className="shrink-0 rounded-sm" onClick={close}>
             <Logo
               eager
-              className={cn("transition-[width] duration-200", condensed ? "w-[6.5rem]" : "w-[6.5rem] lg:w-[8.5rem]")}
+              className={cn("transition-[width] duration-200", condensed ? "w-[6.5rem]" : "w-[6.5rem] lg:w-[8.5rem]", overHero && "lg:hidden")}
             />
+            {overHero ? <Logo eager tone="light" className="hidden w-[8.5rem] lg:block" /> : null}
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
@@ -131,9 +149,10 @@ export function Navbar({ groups, available }: { groups: NavGroup[]; available: N
               {links.map((link) => {
                 const active = isActive(link);
                 const itemClasses = cn(
-                  "relative flex h-11 items-center gap-1 rounded-sm px-3 text-[0.9375rem] font-semibold text-navy-900 transition-colors hover:bg-concrete-100",
-                  "after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-wave-500 after:transition-opacity",
+                  "relative flex h-11 items-center gap-1 rounded-sm px-2.5 text-[0.9375rem] font-semibold whitespace-nowrap text-navy-900 transition-colors hover:bg-concrete-100 xl:px-3",
+                  "after:absolute after:inset-x-2.5 after:bottom-1 after:h-0.5 after:rounded-full after:bg-wave-500 after:transition-opacity",
                   active ? "after:opacity-100" : "after:opacity-0",
+                  overHero && "lg:text-white lg:hover:bg-white/10",
                 );
                 if (!link.menu) {
                   return (
@@ -195,9 +214,7 @@ export function Navbar({ groups, available }: { groups: NavGroup[]; available: N
                                       aria-current={pathname === `/services/${service.slug}` ? "page" : undefined}
                                       className="flex gap-3 rounded-sm p-2.5 transition-colors hover:bg-concrete-100"
                                     >
-                                      <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-sm bg-royal-50 text-royal-700">
-                                        <Icon name={service.icon} className="size-5" />
-                                      </span>
+                                      <SystemThumb layers={service.thumb} className="mt-0.5 size-10" />
                                       <span>
                                         <span className="block font-semibold leading-snug text-navy-900">{service.name}</span>
                                         <span className="mt-0.5 block text-sm leading-snug text-ink-muted">{service.summary}</span>
@@ -209,6 +226,9 @@ export function Navbar({ groups, available }: { groups: NavGroup[]; available: N
                             </div>
                           ))}
                           <div className="tone-navy flex flex-col rounded-sm bg-navy-900 p-6 text-white">
+                            <div className="mb-5 rounded-sm bg-concrete-50 p-2">
+                              <MiniCutawayDrawing />
+                            </div>
                             <p className="font-heading text-h4 text-white">Not sure what you need?</p>
                             <p className="mt-2 text-sm text-white/75">
                               Tell us what you&apos;re seeing. We diagnose first, then recommend.
@@ -224,13 +244,18 @@ export function Navbar({ groups, available }: { groups: NavGroup[]; available: N
                               <Phone className="size-4" aria-hidden="true" />
                               {site.contact.phone.display}
                             </a>
-                            <Link
-                              href="/services"
-                              onClick={close}
-                              className="mt-auto flex items-center gap-1.5 pt-6 text-sm font-semibold text-wave-300 hover:text-white"
-                            >
-                              All services <ArrowRight className="size-4" aria-hidden="true" />
-                            </Link>
+                            <div className="mt-auto space-y-2 pt-6 text-sm font-semibold">
+                              <Link
+                                href="/#where-water-gets-in"
+                                onClick={close}
+                                className="flex items-center gap-1.5 text-wave-300 hover:text-white"
+                              >
+                                Not sure? Start with the symptom <ArrowRight className="size-4" aria-hidden="true" />
+                              </Link>
+                              <Link href="/services#finder" onClick={close} className="flex items-center gap-1.5 text-wave-300 hover:text-white">
+                                Which service do I need? <ArrowRight className="size-4" aria-hidden="true" />
+                              </Link>
+                            </div>
                           </div>
                         </Container>
                       </div>
@@ -270,18 +295,28 @@ export function Navbar({ groups, available }: { groups: NavGroup[]; available: N
               className="hidden items-center gap-2.5 rounded-sm min-[1180px]:flex"
               {...trackAttrs("call_click", "header")}
             >
-              <span className="flex size-10 items-center justify-center rounded-full bg-royal-50 text-royal-700">
+              <span
+                className={cn(
+                  "flex size-10 items-center justify-center rounded-full bg-royal-50 text-royal-700 transition-colors",
+                  overHero && "lg:bg-white/15 lg:text-wave-300",
+                )}
+              >
                 <Phone className="size-[1.125rem]" aria-hidden="true" />
               </span>
               <span className="leading-tight">
-                <span className="block text-xs text-ink-muted">Call us</span>
-                <span className="block text-[0.9375rem] font-bold text-navy-900">{site.contact.phone.display}</span>
+                <span className={cn("block text-xs text-ink-muted", overHero && "lg:text-white/80")}>Call us</span>
+                <span className={cn("tabular block text-[0.9375rem] font-bold text-navy-900", overHero && "lg:text-white")}>
+                  {site.contact.phone.display}
+                </span>
               </span>
             </a>
             <a
               href={site.contact.phone.href}
               aria-label={`Call us on ${site.contact.phone.display}`}
-              className="flex size-11 items-center justify-center rounded-sm border border-concrete-300 text-navy-900 hover:bg-concrete-100 min-[1180px]:hidden"
+              className={cn(
+                "flex size-11 items-center justify-center rounded-sm border border-concrete-300 text-navy-900 hover:bg-concrete-100 min-[1180px]:hidden",
+                overHero && "lg:border-white/40 lg:text-white lg:hover:bg-white/10",
+              )}
               {...trackAttrs("call_click", "header")}
             >
               <Phone className="size-5" aria-hidden="true" />
@@ -289,7 +324,11 @@ export function Navbar({ groups, available }: { groups: NavGroup[]; available: N
             <Button
               href="/contact"
               size="md"
-              className="hidden md:inline-flex"
+              variant={pastHero ? "primary" : "outline"}
+              className={cn(
+                "hidden md:inline-flex",
+                overHero && !pastHero && "lg:border-white/40 lg:bg-transparent lg:text-white lg:hover:border-white lg:hover:bg-white/10",
+              )}
               track={{ event: "cta_click", location: "header" }}
             >
               <span className="xl:hidden">{cta.primaryShort}</span>

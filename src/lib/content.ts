@@ -1,11 +1,12 @@
 import { certifications, stats } from "@/config/site";
 import { areas } from "@/content/areas";
-import { clients } from "@/content/clients";
+import { clients, proofStripClients } from "@/content/clients";
 import { faqs } from "@/content/faqs";
 import { gallery } from "@/content/gallery";
 import { heroSlides } from "@/content/hero";
 import { getImage } from "@/content/images";
 import { problems } from "@/content/problems";
+import { featuredProjectRecord, projectRecord } from "@/content/project-record";
 import { projects } from "@/content/projects";
 import { reviews } from "@/content/reviews";
 import { sectors } from "@/content/sectors";
@@ -53,6 +54,20 @@ export async function getSectors() {
 
 export async function getClients() {
   return clients;
+}
+
+/** The logos in the home page's proof strip, in their listed order. */
+export async function getProofStripClients() {
+  return proofStripClients.map((slug) => bySlug(clients, slug)).filter((client) => client !== undefined);
+}
+
+/** Projects from the company profile's record (names, places and scope only). */
+export async function getProjectRecord() {
+  return projectRecord;
+}
+
+export async function getFeaturedProjectRecord() {
+  return featuredProjectRecord;
 }
 
 export async function getProjects() {

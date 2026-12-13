@@ -15,10 +15,11 @@ import type { NavAvailability, NavGroup } from "./nav-types";
 
 function menuLinks(available: NavAvailability) {
   return [
-    { href: "/projects", label: "Projects" },
+    { href: "/projects", label: "Our work" },
     ...(available.gallery ? [{ href: "/gallery", label: "Photo gallery" }] : []),
-    { href: "/about", label: "About us" },
+    { href: "/how-we-work", label: "How we work" },
     { href: "/service-areas", label: "Service areas" },
+    { href: "/about", label: "About us" },
     ...(available.reviews ? [{ href: "/reviews", label: "Reviews" }] : []),
     { href: "/faq", label: "FAQ" },
     { href: "/contact", label: "Contact" },

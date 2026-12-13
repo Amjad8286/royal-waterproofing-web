@@ -1,40 +1,53 @@
 import type { TeamMember } from "@/types/content";
 
 /**
- * PLACEHOLDER TEAM. Roles only — add real names, a line about each person and
- * (optionally) real photos. Never use stock photos of people as your staff.
+ * The people who run projects, from the company profile ("Organization &
+ * Leadership", 2026). Names and roles as the profile gives them; each line is
+ * the role restated, nothing added. Their phone numbers are deliberately not
+ * shown — enquiries go to the company number. Shown as initials: never use
+ * stock photos of people as staff, and add real photos only with consent.
+ *
+ * Still to confirm (pendingFacts → team): that each person is happy to be named.
  */
 export const team: TeamMember[] = [
   {
-    id: "director",
-    name: "Name to be added",
-    role: "Founder & Managing Director",
-    bio: "Leads major projects and signs off every warranty.",
-    initials: "MD",
-    placeholder: true,
+    id: "wahid-mirza",
+    name: "Wahid Mirza",
+    role: "Owner",
+    bio: "Responsible for all projects.",
+    initials: "WM",
+    placeholder: false,
   },
   {
-    id: "technical",
-    name: "Name to be added",
-    role: "Technical Manager",
-    bio: "Diagnoses problems, specifies systems and checks quality on site.",
-    initials: "TM",
-    placeholder: true,
+    id: "deepak-chaturvedi",
+    name: "Deepak Chaturvedi",
+    role: "Key person, all projects",
+    bio: "Works across all projects.",
+    initials: "DC",
+    placeholder: false,
   },
   {
-    id: "supervisor",
-    name: "Name to be added",
-    role: "Site Supervisor",
-    bio: "Runs the crew day to day and is your contact on site.",
-    initials: "SS",
-    placeholder: true,
+    id: "imran-solanki",
+    name: "Imran Solanki",
+    role: "Director, all projects",
+    bio: "Directs work across all projects.",
+    initials: "IS",
+    placeholder: false,
   },
   {
-    id: "coordinator",
-    name: "Name to be added",
-    role: "Customer Coordinator",
-    bio: "Books inspections, keeps you updated and handles the paperwork.",
-    initials: "CC",
-    placeholder: true,
+    id: "pappu-singh",
+    name: "Pappu Singh",
+    role: "Senior Project Manager",
+    bio: "Plans projects, allocates resources and coordinates with clients.",
+    initials: "PS",
+    placeholder: false,
+  },
+  {
+    id: "dulharchand",
+    name: "Dulharchand",
+    role: "Project Manager",
+    bio: "Plans projects, allocates resources and coordinates with clients.",
+    initials: "D",
+    placeholder: false,
   },
 ];

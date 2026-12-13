@@ -397,20 +397,6 @@ const entries: Record<string, Entry> = {
     credit: pexels(30331589),
     brief: "A new building where you installed the waterproofing during construction.",
   },
-  "site-plans": {
-    src: "/images/photos/site-plans-level-helmet.webp",
-    alt: "Floor plans, a spirit level, a hard hat and a set of keys laid out on a concrete floor in sunlight",
-    placeholder: false,
-    credit: pexels(7937319),
-    brief: "Your inspection kit on site: moisture meter, thermal camera, clipboard or tablet, next to the problem area.",
-  },
-  "plans-tools": {
-    src: "/images/photos/plans-tape-helmet.webp",
-    alt: "A hard hat, measuring tape, folding ruler and keys resting on a set of building plans",
-    placeholder: false,
-    credit: pexels(8470842),
-    brief: "A written quotation or inspection report on site, with your measuring tools.",
-  },
   "coating-materials": {
     src: "/images/photos/coating-roller-pails.webp",
     alt: "A roller loaded with grey coating resting on open pails of waterproof coating",
@@ -432,6 +418,21 @@ const entries: Record<string, Entry> = {
     credit: pexels(22589689),
     brief: "A bathroom you have re-waterproofed, finished and dry.",
   },
+  // Home sector tiles. Each photo is used once, so the tiles don't repeat the service pages' heroes.
+  "sector-offices": {
+    src: "/images/photos/mumbai-glass-offices.webp",
+    alt: "Glass facade of an office building with rows of horizontal sunshade fins",
+    placeholder: false,
+    credit: pexels(18356512),
+    brief: "An office, shop or hotel building you have waterproofed: its roof, podium or external walls.",
+  },
+  "sector-industrial": {
+    src: "/images/photos/warehouse-metal-roof.webp",
+    alt: "Corrugated metal roof and gutter above the yellow cladding of a warehouse, against a blue sky",
+    placeholder: false,
+    credit: pexels(18289258),
+    brief: "A factory or warehouse roof you have coated, with the gutters and roof sheets in view.",
+  },
 
   "service-terrace-roof": {
     src: "/images/photos/terrace-water-tanks.webp",
@@ -448,18 +449,18 @@ const entries: Record<string, Entry> = {
     brief: "A bathroom stripped back to its waterproofing membrane, with reinforcing tape at the corners and around the floor trap.",
   },
   "service-basement": {
-    src: "/images/photos/basement-parking-puddles.webp",
-    alt: "Underground car park with damp patches and puddles of water on the concrete floor",
+    src: "/images/photos/basement-car-park.webp",
+    alt: "Clean, dry underground car park with painted columns, lane markings and a lift lobby sign",
     placeholder: false,
-    credit: pexels(21374999),
+    credit: pexels(6915501),
     brief: "A basement or podium car park you have waterproofed, or injection packers along a leaking crack.",
   },
   "service-wall-dampness": {
-    src: "/images/photos/damp-peeling-wall.webp",
-    alt: "Wall with paint and plaster peeling away in large patches because of damp",
+    src: "/images/photos/exterior-wall-parapet.webp",
+    alt: "White textured external wall and its parapet coping against a blue sky",
     placeholder: false,
-    credit: pexels(10647626),
-    brief: "A damp wall before treatment, with a moisture meter showing the reading.",
+    credit: pexels(10966471),
+    brief: "An external wall you have treated and repainted, dry and even, with the parapet or a window sill in view.",
   },
   "service-crack-repair": {
     src: "/images/photos/crack-seepage-stains.webp",

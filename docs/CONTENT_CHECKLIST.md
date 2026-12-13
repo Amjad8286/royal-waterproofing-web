@@ -4,7 +4,7 @@
 
 The live site shows only confirmed content. Invented sample content (projects, reviews, stats, warranty terms and so on) is hidden, and appears with "Sample" badges only in preview mode (`NEXT_PUBLIC_PREVIEW_SAMPLES=true`).
 
-`npm run check:content` fails while launch blockers remain. **7 launch blockers and 122 hidden sample items remain.**
+`npm run check:content` fails while launch blockers remain. **8 launch blockers and 112 hidden sample items remain.**
 
 ## Launch blockers
 
@@ -12,11 +12,12 @@ These affect what visitors see today. Confirm each, then delete its entry from `
 
 - [ ] `contact.whatsappNumber` — Confirm WhatsApp is on +91 97020 08187
 - [ ] `areas` — Confirm the areas you serve (src/content/areas.ts): the Mumbai, Thane and Navi Mumbai list, and whether the Delhi areas (sample, hidden) should go live — Delhi would also need its own map, structured data and region copy
-- [ ] `differentiators / processSteps` — Confirm every 'how we work' statement is accurate
+- [ ] `differentiators / processSteps` — Confirm every 'how we work' statement is accurate (the company profile supports the engineer supervision, records and testing; the daily clean-up and 'one supervisor accountable for your job' still need confirming)
+- [ ] `warranty` — The company profile states a 10-year workmanship warranty, now shown site-wide (hero, stats, FAQ, service pages). Confirm it applies to every job, including small repairs, and send the written terms per service (what's covered and excluded), which stay hidden until then
+- [ ] `team` — The About page names the leadership and project managers from the company profile (names and roles only, no phone numbers). Confirm each person is happy to be named
 - [ ] `urgentLeak` — Confirm you take urgent leak calls ("Leaking right now? Call us" in the header)
-- [ ] `legalName` — Registered business name, used in the footer and legal pages (and GSTIN, if you want it shown)
 - [ ] `NEXT_PUBLIC_SITE_URL` — Production domain (royalwaterproofingco.com, matching the email domain?)
-- [ ] `clients` — Confirm the client list on the home page (src/content/clients.ts): permission to show each name and logo (37 logos: 16 official files from Commons or the companies' websites, 21 supplied by the owner); that the supplied files match the listed names — Alpine Vistara (logo reads Alpinepeak Developers), IBC Developers (India Builders Corp.), Poonam Highrise (Poonam Group), Runwal (Runwal Realty); that "Tropicana" is the Tropicana juice brand (the supplied logo is its wordmark); whether "Tropicana" / "Delhi Tropicana" and "IBC Knowledge Park" / "IBC Developers" are different clients; and the spelling "Shree Gopal Housing Plantations" (supplied as "Ghree")
+- [ ] `clients` — Confirm the client list (src/content/clients.ts, now on Our work, with a logo strip on the home page) and the selected projects on Our work (src/content/project-record.ts, from the company profile; contract values and site contacts left out): permission to name each client and project and to show each logo; the four clients added from the profile's "Some major clients" (Kalpataru, JP Infra, Lodha Group, Romell Group, shown by name); the 37 logos (16 official files from Commons or the companies' websites, 21 supplied by the owner); that the supplied files match the listed names — Alpine Vistara (logo reads Alpinepeak Developers), IBC Developers (India Builders Corp.), Poonam Highrise (Poonam Group), Runwal (Runwal Realty); that "Tropicana" is the Tropicana juice brand (the supplied logo is its wordmark); whether "Tropicana" / "Delhi Tropicana" and "IBC Knowledge Park" / "IBC Developers" are different clients; and the spelling "Shree Gopal Housing Plantations" (supplied as "Ghree")
 
 ## Launch tasks
 
@@ -33,29 +34,24 @@ Each item is hidden on the live site. Replace it with the real thing and set `pl
 
 File: `src/config/site.ts`
 
+- [ ] `legalName` — GSTIN, if you want it shown (the company profile gives the name as M/s Royal Waterproofing Co., as used)
 - [ ] `logo` — Original vector logo files, if you have them (public/images/brand/ holds a trace of the supplied PNG)
 - [ ] `contact.geo` — Office map-pin coordinates (optional; improves the business structured data)
 - [ ] `hours` — Business hours — hidden until provided
 - [ ] `responseTime` — Call-back promise, e.g. "within 2 working hours" — hidden until provided
-- [ ] `foundedYear` — Year founded / years in business — hidden until provided
-- [ ] `stats` — Projects completed, area treated, years — hidden until real
+- [ ] `foundedYear` — Year the company itself was founded, if you want it shown (the profile's 58 years is combined experience with the sister concerns, so it isn't used as a founding date)
+- [ ] `contact.address` — The company profile writes the office as "Shop 9, B Wing, Adarsh Apartment, 7th Road, Golibar, Santacruz East"; the site keeps "S-9, Adarsh Apartment, 7th Rd, Sen Nagar". Confirm which matches the Google Business Profile, and whether to add the second number in the profile (98209 39369)
 - [ ] `rating` — Google rating and review count — hidden until real and verifiable
-- [ ] `warranty` — Warranty terms per service — hidden until provided
 - [ ] `certifications` — Registrations, insurance, training — hidden until provided
-- [ ] `materialBrands` — Material brands used (names/logos only if confirmed and permitted)
+- [ ] `materialBrands` — Brands are named from the company profile, as text. Their logos need each manufacturer's permission
 - [ ] `googleProfileUrl` — Google Business Profile and review links
 - [ ] `social` — Social profile links (Instagram, Facebook, YouTube)
 
-### Sample claims (hidden) (14)
+### Sample claims (hidden) (9)
 
 File: `src/config/site.ts`
 
-- [ ] Stat: 750+ Projects completed
-- [ ] Stat: 12+ Years in waterproofing
-- [ ] Stat: 1.5M+ sq ft waterproofed
-- [ ] Stat: 10 yrs Longest written warranty
 - [ ] Rating: 4.9/5 from 127 reviews
-- [ ] Warranty headline: "Written warranty on every job" / "Up to 10-year written warranty"
 - [ ] Process timing — Tell us what's happening: "Call back within 2 working hours"
 - [ ] Process timing — Free inspection & diagnosis: "Usually within 1–3 days"
 - [ ] Process timing — Written quotation: "Within 48 hours of inspection"
@@ -94,11 +90,10 @@ File: `src/content/services.ts`
 - [ ] New Construction Waterproofing: warranty "Up to 10 years, by element"
 - [ ] New Construction Waterproofing: warranty terms (covered / not covered)
 
-### FAQ answers (hidden) (3)
+### FAQ answers (hidden) (2)
 
 File: `src/content/faqs.ts`
 
-- [ ] Do you give a warranty?
 - [ ] What isn't covered by the warranty?
 - [ ] What if it leaks again during the warranty?
 
@@ -164,14 +159,11 @@ File: `src/content/areas.ts`
 - [ ] Mayur Vihar & Patparganj (mayur-vihar-patparganj)
 - [ ] Preet Vihar & Laxmi Nagar (preet-vihar-laxmi-nagar)
 
-### Team (hidden) (4)
+### Team (hidden) (0)
 
 File: `src/content/team.ts`
 
-- [ ] Founder & Managing Director: name, bio and (optional) photo
-- [ ] Technical Manager: name, bio and (optional) photo
-- [ ] Site Supervisor: name, bio and (optional) photo
-- [ ] Customer Coordinator: name, bio and (optional) photo
+All done.
 
 ### Before/after illustrations (hidden) (24)
 
@@ -202,7 +194,7 @@ File: `src/content/images.ts + public/images/`
 - [ ] fire-water-tank-before → /images/illustrations/fire-water-tank-before.webp
 - [ ] fire-water-tank-after → /images/illustrations/fire-water-tank-after.webp
 
-## Client logos (optional, 13)
+## Client logos (optional, 17)
 
 The home page's client wall shows 37 logos; these clients are shown by name. To show one's logo, get the file from the client with permission to use it, save it in `public/images/clients/`, add it to `src/content/images.ts`, set `logo` in `src/content/clients.ts` and run `npm run images:meta`.
 
@@ -211,6 +203,10 @@ The home page's client wall shows 37 logos; these clients are shown by name. To 
 - [ ] Nakta Investment Pvt. Ltd.
 - [ ] Jatin Agro Land and Farm Pvt. Ltd.
 - [ ] IBC Knowledge Park Pvt. Ltd.
+- [ ] Lodha Group
+- [ ] Kalpataru
+- [ ] JP Infra
+- [ ] Romell Group
 - [ ] Adrika Developers
 - [ ] Goregaon Electrical
 - [ ] Delhi Tropicana

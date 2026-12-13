@@ -17,6 +17,7 @@ export const staticRoutes = [
   "/",
   "/services",
   "/projects",
+  "/how-we-work",
   "/service-areas",
   "/about",
   "/faq",

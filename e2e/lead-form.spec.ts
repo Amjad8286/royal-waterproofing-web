@@ -64,13 +64,14 @@ test.describe("lead form", () => {
     await expect(form(page).getByText(/send me updates/i)).toHaveCount(0);
 
     await page.goto("/services/crack-repair-sealing");
-    const ctaForm = page.locator("#cta-title").locator("xpath=ancestor::section[1]").locator("form");
+    const ctaForm = page.locator("#closing-title").locator("xpath=ancestor::section[1]").locator("form");
+    await expect(ctaForm).toHaveCount(1); // the closing band's form, so the next check can't pass on nothing
     await expect(ctaForm.getByRole("checkbox")).toHaveCount(0);
   });
 
   test("the compact form on a service page is pre-set to that service", async ({ page }) => {
     await page.goto("/services/crack-repair-sealing");
-    const ctaForm = page.locator("#cta-title").locator("xpath=ancestor::section[1]").locator("form");
+    const ctaForm = page.locator("#closing-title").locator("xpath=ancestor::section[1]").locator("form");
     await expect(ctaForm.getByLabel("Service needed")).toHaveValue("crack-repair-sealing");
   });
 });

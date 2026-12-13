@@ -86,28 +86,38 @@
   --shadow-outline: 0 0 0 1px color-mix(in srgb, var(--color-navy-950) 15%, transparent);
   --shadow-press: inset 0 -2px 0 color-mix(in srgb, var(--color-navy-950) 18%, transparent);
 
-  /* Fluid type scale (375px → 1440px) */
-  --text-h1: clamp(2.5rem, 1.97rem + 2.25vw, 4rem);
-  --text-h1--line-height: 1.04;
-  --text-h1--letter-spacing: -0.012em;
-  --text-h2: clamp(1.875rem, 1.567rem + 1.315vw, 2.75rem);
-  --text-h2--line-height: 1.08;
-  --text-h2--letter-spacing: -0.008em;
-  --text-h3: clamp(1.375rem, 1.243rem + 0.563vw, 1.75rem);
-  --text-h3--line-height: 1.15;
-  --text-h4: 1.25rem;
+  /* Fluid type scale (375px → 1440px). Redesign (phase 9): more contrast between levels,
+     tighter headings, 17–18px body text. `display` is for the home page's h1 only. */
+  --text-display: clamp(2.75rem, 2.046rem + 3.005vw, 4.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2.5rem, 2.06rem + 1.878vw, 3.75rem);
+  --text-h1--line-height: 1.03;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: clamp(2rem, 1.56rem + 1.878vw, 3.25rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.012em;
+  --text-h3: clamp(1.5rem, 1.324rem + 0.751vw, 2rem);
+  --text-h3--line-height: 1.12;
+  --text-h3--letter-spacing: -0.006em;
+  --text-h4: 1.375rem;
   --text-h4--line-height: 1.25;
-  --text-lead: clamp(1.125rem, 1.059rem + 0.282vw, 1.3125rem);
-  --text-lead--line-height: 1.55;
-  --text-body: clamp(1rem, 0.956rem + 0.188vw, 1.125rem);
+  --text-lead: clamp(1.1875rem, 1.121rem + 0.282vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-body: clamp(1.0625rem, 1.0405rem + 0.094vw, 1.125rem);
   --text-body--line-height: 1.65;
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.12em;
+  /* Kept as an alias of `label` for pages not yet redesigned. */
   --text-eyebrow: 0.8125rem;
   --text-eyebrow--line-height: 1.2;
   --text-eyebrow--letter-spacing: 0.12em;
-  --text-stat: clamp(2.75rem, 2.2rem + 2.3vw, 4.25rem);
+  --text-stat: clamp(2.75rem, 2.134rem + 2.629vw, 4.5rem);
   --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.02em;
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -179,6 +189,60 @@
 @layer components {
   .tone-navy {
     --focus-ring: var(--color-wave-300);
+  }
+  /* The home header while it sits transparent over the hero photo (large screens only). */
+  @media (min-width: 64rem) {
+    .header-over-hero {
+      --focus-ring: var(--color-wave-300);
+    }
+  }
+
+  /* Small capitals for labels: eyebrows (about one per screen), diagram labels, fact-bar terms. */
+  .label {
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* Figures that line up: step numbers, stats, quantities. */
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* The "membrane layer" motif: three thin rules in the logo's blues, used at most once per page. */
+  .membrane-rule {
+    display: block;
+    height: 7px;
+    width: 4.5rem;
+    background:
+      linear-gradient(var(--color-wave-300), var(--color-wave-300)) top / 100% 1px no-repeat,
+      linear-gradient(var(--color-wave-500), var(--color-wave-500)) center / 100% 2px no-repeat,
+      linear-gradient(var(--color-royal-700), var(--color-royal-700)) bottom / 100% 1px no-repeat;
+  }
+
+  /* Rows of equal weight divided by hairlines instead of boxed cards. */
+  .hairline-rows > * + * {
+    border-top: 1px solid var(--color-concrete-300);
+  }
+  .tone-navy .hairline-rows > * + *,
+  .hairline-rows-dark > * + * {
+    border-top-color: color-mix(in srgb, var(--color-white) 14%, transparent);
+  }
+
+  /* Horizontal swipe rows (phones): native scrolling with snap points, no library. */
+  .swipe-row {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .swipe-row::-webkit-scrollbar {
+    display: none;
+  }
+  .swipe-row > * {
+    scroll-snap-align: start;
   }
 
   .eyebrow {
@@ -258,44 +322,27 @@ dialog.mobile-nav[open] {
   }
 }
 
-/* Home hero slideshow. The incoming photo fades in over the previous one while
-   settling from a slight zoom, drifting in the direction of travel; the first
-   photo appears without animation. The active slide's bar fills while it shows. */
-.hero-slide {
-  opacity: 0;
+/* Home hero, large screens: navy only behind the text, never over the whole
+   photo. The scrim sits inside the text column, runs in from the left edge and
+   fades out 12rem past the column. Wherever text sits it's at least 62% navy,
+   which keeps white text at 4.5:1 or better even over pure white pixels
+   (and `shadeFor()` evens out bright photos first). Phones and tablets show the
+   photo as a band above the text, on plain navy, so they need no scrim. */
+.hero-scrim {
+  display: none;
 }
-.hero-slide[data-state="previous"] {
-  opacity: 1;
-  z-index: 1;
-}
-.hero-slide[data-state="active"] {
-  opacity: 1;
-  z-index: 2;
-}
-.hero-slide[data-state="active"][data-animate] {
-  animation: hero-slide-in 1400ms var(--ease-out-quart) both;
-}
-@keyframes hero-slide-in {
-  from {
-    opacity: 0;
-    transform: scale(1.05) translateX(calc(var(--hero-dir, 1) * 1.5%));
-  }
-}
-.hero-progress {
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.hero-progress[data-state="playing"] {
-  animation-name: hero-progress;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-.hero-progress[data-state="shown"] {
-  transform: none;
-}
-@keyframes hero-progress {
-  to {
-    transform: none;
+@media (min-width: 64rem) {
+  .hero-scrim {
+    display: block;
+    position: absolute;
+    inset: -100vh -12rem -100vh -100vw;
+    pointer-events: none;
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-navy-950) 80%, transparent) calc(100% - 24rem),
+      color-mix(in srgb, var(--color-navy-950) 62%, transparent) calc(100% - 12rem),
+      transparent
+    );
   }
 }
 

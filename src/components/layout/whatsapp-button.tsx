@@ -11,7 +11,8 @@ import { pageContext } from "./page-context";
 import { usePastHero } from "./use-past-hero";
 
 /**
- * Floating WhatsApp button for desktop (phones use the action bar instead).
+ * Floating WhatsApp button for desktop only: phones use the action bar instead,
+ * so there are never more than two floating controls on a screen.
  * Appears once the hero's own WhatsApp button has scrolled away. With the
  * website assistant on, it sits to the left of the chat button.
  */
@@ -28,7 +29,7 @@ export function WhatsAppButton({ lookups, besideChat = false }: { lookups: NavLo
       rel="noopener noreferrer"
       inert={!pastHero}
       className={cn(
-        "fixed z-30 hidden items-center gap-2.5 rounded-full bg-whatsapp flex size-14 items-center justify-center font-semibold text-navy-950 shadow-float lg:flex",
+        "fixed z-30 hidden size-14 items-center justify-center rounded-full bg-whatsapp font-semibold text-navy-950 shadow-float lg:flex",
         besideChat ? "right-24 bottom-6" : "right-6 bottom-6",
         "transition-[background-color,transform,opacity] duration-300 hover:bg-whatsapp-dark",
         pastHero ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",

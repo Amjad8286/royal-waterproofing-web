@@ -11,8 +11,13 @@
  * company's own projects, and none of them show people (each crop was checked at
  * full size). Replace them with your own photos when you can
  * (docs/PHOTO_SHOT_LIST.md), then run `npm run images:meta`.
+ *
+ * Every photo gets the same grade (docs/REDESIGN.md §11.1) so pictures from
+ * different photographers read as one set: saturation down a little, a gentle
+ * S-curve, and the shadows lifted toward the brand's deepest navy while the
+ * highlights stay neutral. Your own photos don't go through this script.
  */
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 
@@ -44,21 +49,54 @@ const photos = [
   { id: 38179316, out: "mumbai-society-building", aspect: 4 / 3, focus: [0.5, 0.6], width: 1600 },
   { id: 35469883, out: "mumbai-office-towers", aspect: 4 / 3, focus: [0.5, 0.42], width: 1600 },
   { id: 30331589, out: "mumbai-towers-crane", aspect: 4 / 3, focus: [0.5, 0.5], width: 1600 },
-  // Problems, surfaces and sites
-  { id: 10647626, out: "damp-peeling-wall", aspect: 4 / 3, focus: [0.5, 0.5], width: 1600 },
+  // The crop starts right of the facade's left-edge windows: at full size a figure stands behind the glass there.
+  { id: 18356512, out: "mumbai-glass-offices", region: [0.163, 0.032, 0.837, 0.416], width: 1600 },
+  { id: 18289258, out: "warehouse-metal-roof", aspect: 4 / 3, focus: [0.5, 0.5], width: 1600 },
+  // Surfaces, problems and sites
+  { id: 10966471, out: "exterior-wall-parapet", aspect: 4 / 3, focus: [0.5, 0.5], width: 1600 },
+  { id: 6915501, out: "basement-car-park", aspect: 4 / 3, focus: [0.5, 0.55], width: 1600 },
   { id: 9998140, out: "crack-seepage-stains", aspect: 4 / 3, focus: [0.56, 0.5], width: 1600 },
   { id: 16001335, out: "basement-concrete-wall", aspect: 4 / 3, focus: [0.5, 0.5], width: 1600 },
-  { id: 21374999, out: "basement-parking-puddles", aspect: 4 / 3, focus: [0.5, 0.5], width: 1600 },
   { id: 5768318, out: "bathroom-floor-drain", aspect: 4 / 3, focus: [0.5, 0.42], width: 1600 },
   { id: 22589689, out: "bathroom-tiled-corner", aspect: 4 / 3, focus: [0.5, 0.5], width: 1600 },
   { id: 15206136, out: "leaking-pipe-joint", aspect: 4 / 3, focus: [0.5, 0.4], width: 1600 },
   { id: 17732213, out: "industrial-roof-aerial", aspect: 4 / 3, focus: [0.5, 0.62], width: 1600 },
   { id: 2093640, out: "concrete-frame-construction", aspect: 4 / 3, focus: [0.5, 0.5], width: 1600 },
-  // Tools and materials
-  { id: 7937319, out: "site-plans-level-helmet", aspect: 4 / 3, focus: [0.5, 0.5], width: 1600 },
-  { id: 8470842, out: "plans-tape-helmet", aspect: 4 / 3, focus: [0.5, 0.45], width: 1600 },
+  // Materials
   { id: 6764266, out: "coating-roller-pails", aspect: 4 / 3, focus: [0.55, 0.5], width: 1600 },
 ];
+
+/**
+ * The shared grade. `contrast` is the strength of the S-curve; `shadowTint` is how
+ * far pure black moves toward navy-950 (read from src/config/brand.ts, so the
+ * photos follow the brand if it changes). The lift fades out quadratically, so
+ * mid-tones barely shift and highlights stay neutral.
+ */
+const GRADE = { saturation: 0.88, contrast: 0.035, shadowTint: 0.6 };
+
+const navyHex = readFileSync(join(process.cwd(), "src/config/brand.ts"), "utf8").match(/navy950:\s*"#([0-9a-f]{6})"/i)?.[1];
+if (!navyHex) throw new Error("navy950 not found in src/config/brand.ts");
+const shadow = [0, 2, 4].map((i) => Number.parseInt(navyHex.slice(i, i + 2), 16) * GRADE.shadowTint);
+
+/** One 256-entry lookup table per RGB channel: S-curve, then the shadow lift. */
+const curves = shadow.map((lift) =>
+  Uint8Array.from({ length: 256 }, (_, value) => {
+    const x = value / 255;
+    const s = x + GRADE.contrast * Math.sin(2 * Math.PI * (x - 0.5));
+    return Math.round(Math.min(255, Math.max(0, s * 255 + lift * (1 - s) ** 2)));
+  }),
+);
+
+/** Applies the grade to a sharp pipeline and returns a new pipeline over the graded pixels. */
+async function grade(pipeline) {
+  const { data, info } = await pipeline.modulate({ saturation: GRADE.saturation }).raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < data.length; i += info.channels) {
+    data[i] = curves[0][data[i]];
+    data[i + 1] = curves[1][data[i + 1]];
+    data[i + 2] = curves[2][data[i + 2]];
+  }
+  return sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } });
+}
 
 /** Largest crop of the given aspect ratio, centred on the focal point and kept inside the image. */
 function cropBox(width, height, aspect, [fx, fy]) {
@@ -94,11 +132,8 @@ for (const photo of photos) {
         height: Math.round(photo.region[3] * height),
       }
     : cropBox(width, height, photo.aspect, photo.focus);
-  await sharp(input)
-    .extract(box)
-    .resize({ width: photo.width, withoutEnlargement: true })
-    .webp({ quality: 74, effort: 6 })
-    .toFile(file);
+  const graded = await grade(sharp(input).extract(box).resize({ width: photo.width, withoutEnlargement: true }));
+  await graded.webp({ quality: 74, effort: 6 }).toFile(file);
   console.log(`saved ${photo.out}.webp  (pexels.com/photo/${photo.id})`);
 }
 console.log("Done. Run `npm run images:meta` to refresh image dimensions and blur placeholders.");

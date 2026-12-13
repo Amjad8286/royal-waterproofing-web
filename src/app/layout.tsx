@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { brandColors } from "@/config/brand";
 import { features, site } from "@/config/site";
 import { chatWidget } from "@/content/chat";
+import { isTestDiagram, systemDiagrams } from "@/content/systems";
 import { getAreas, getAvailability, getServices, getServicesByGroup } from "@/lib/content";
 import { businessJsonLd } from "@/lib/schema";
 import { robotsFor } from "@/lib/seo";
@@ -59,7 +60,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     id: group.id,
     label: group.label,
     description: group.description,
-    services: group.services.map(({ slug, name, summary, icon }) => ({ slug, name, summary, icon })),
+    services: group.services.map(({ slug, name, summary, icon }) => {
+      const diagram = systemDiagrams[slug];
+      return { slug, name, summary, icon, thumb: diagram && !isTestDiagram(diagram) ? diagram.layers.map((layer) => layer.kind) : null };
+    }),
   }));
   const lookups: NavLookups = {
     services: Object.fromEntries(services.map((s) => [s.slug, s.name])),

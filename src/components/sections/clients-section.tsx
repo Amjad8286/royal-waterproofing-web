@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Section } from "@/components/layout/section";
-import { SectionHeading } from "@/components/layout/section-heading";
+import { SectionHeader } from "@/components/layout/section-header";
 import { SiteImage } from "@/components/media/site-image";
 import { getImage } from "@/content/images";
 import type { Client } from "@/types/content";
@@ -30,7 +30,7 @@ const MAX_LOGO_REM = 10.75;
 const MAX_INK = 0.4;
 
 /** A client's logo, in greyscale until hovered (so mixed brand colours sit calmly beside the names), or its name set as a wordmark. */
-function ClientMark({ client }: { client: Client }) {
+export function ClientMark({ client }: { client: Client }) {
   if (client.logo) {
     const logo = getImage(client.logo);
     const width = logoWidth(logo.width, logo.height);
@@ -58,19 +58,25 @@ function ClientMark({ client }: { client: Client }) {
   );
 }
 
-/** Home page: the organisations the company has worked for. Renders nothing until there are clients to show. */
-export function ClientsSection({ clients }: { clients: Client[] }) {
+/** Our work: every organisation the company has worked for. Renders nothing until there are clients to show. */
+export function ClientsSection({ clients, tone = "white" }: { clients: Client[]; tone?: "white" | "quiet" }) {
   if (clients.length === 0) return null;
+  const withLogo = clients.filter((client) => client.logo);
+  const byName = clients.filter((client) => !client.logo);
   return (
-    <Section labelledBy="clients-title">
-      <SectionHeading
+    <Section labelledBy="clients-title" tone={tone}>
+      <SectionHeader
+        variant="split"
         id="clients-title"
-        eyebrow="Our clients"
-        title="Trusted by leading organisations"
-        intro="Building lasting relationships through quality, reliability and professional execution."
+        title="Organisations we've worked for"
+        intro="Developers, companies, colleges and a hospital, as well as the flats and societies next door."
       />
-      <div data-reveal className="mt-10 lg:mt-12">
-        <ClientWall tiles={clients.map((client) => <ClientMark key={client.slug} client={client} />)} />
+      <div data-reveal className="mt-12 lg:mt-16">
+        <ClientWall
+          logos={withLogo.map((client) => <ClientMark key={client.slug} client={client} />)}
+          names={byName.map((client) => client.name)}
+          namesTitle="Also worked for"
+        />
       </div>
     </Section>
   );

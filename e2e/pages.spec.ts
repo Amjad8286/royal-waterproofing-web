@@ -33,6 +33,18 @@ for (const route of allRoutes) {
       for (const item of Array.isArray(data) ? data : [data]) expect(item["@type"]).toBeTruthy();
     }
 
+    // Drawings are inline SVG, which the image scan can't see: each one that's announced needs a name.
+    for (const drawing of await page.locator('svg[role="img"]').all()) {
+      // The text its label points at, which exists whether or not the drawing is shown at this width.
+      const label = await drawing.evaluate((svg) => {
+        const ids = svg.getAttribute("aria-labelledby")?.split(/\s+/).filter(Boolean) ?? [];
+        return [svg.getAttribute("aria-label") ?? "", ...ids.map((id) => document.getElementById(id)?.textContent ?? "")].join(" ");
+      });
+      expect(label.trim(), `${route}: a drawing without a label`).not.toBe("");
+      // Some drawings are hidden on phones; a hidden one has no accessible name to compute, and the desktop run checks it shown.
+      if (await drawing.isVisible()) await expect(drawing).toHaveAccessibleName(/\S/);
+    }
+
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();

@@ -117,9 +117,8 @@ export const faqs: FAQ[] = [
     id: "warranty-do-you",
     category: "warranty",
     question: "Do you give a warranty?",
-    answer:
-      "Yes. Every job comes with a written warranty that states what's covered, for how long, and the maintenance that keeps it valid. The length depends on the system and the condition of the surface.",
-    placeholder: true,
+    // Company profile: "Our workmanship is backed by a 10-year warranty." The terms per service are still to come.
+    answer: `Yes. ${site.warranty.statement} If you'd like to know what it covers for your job, ask us at the inspection.`,
   },
   {
     id: "warranty-not-covered",
@@ -246,7 +245,6 @@ export const homeFaqIds = [
   "cost-free-inspection",
   "inspection-what-happens",
   "booking-best-time",
-  "duration-typical",
   "booking-societies",
 ];
 

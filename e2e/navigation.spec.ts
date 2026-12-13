@@ -61,6 +61,62 @@ test.describe("mobile menu", () => {
   });
 });
 
+test.describe("floating controls on phones", () => {
+  test.skip(({ isMobile }) => !isMobile, "Phone layout only");
+
+  test("the floating WhatsApp button stays hidden on phones, which use the action bar", async ({ page }) => {
+    await page.goto("/services/terrace-roof-waterproofing");
+    await page.evaluate(() => window.scrollTo(0, 1600));
+    await expect(page.locator('a[data-track-location="floating"]')).toBeHidden();
+  });
+
+  test("at most two floating controls, and they don't overlap", async ({ page }) => {
+    await page.goto("/services/terrace-roof-waterproofing");
+    await page.evaluate(() => window.scrollTo(0, 1600));
+    await expect(page.locator('nav[aria-label="Quick contact"]').locator("..")).not.toHaveAttribute("inert", "");
+    await page.waitForTimeout(400); // let the bar finish sliding in
+    const boxes = await page.evaluate(() =>
+      [...document.querySelectorAll("body *")]
+        .filter((el) => {
+          const style = getComputedStyle(el);
+          if (style.position !== "fixed" || style.visibility === "hidden" || style.display === "none") return false;
+          if (Number(style.opacity) === 0 || el.closest("[inert]") || el.closest("dialog:not([open])")) return false;
+          const box = el.getBoundingClientRect();
+          // Visible controls only: skips 1px screen-reader-only helpers.
+          return box.width > 8 && box.height > 8 && box.bottom > 0 && box.top < window.innerHeight;
+        })
+        // Only the outermost fixed element of each control.
+        .filter((el, _, all) => !all.some((other) => other !== el && other.contains(el)))
+        .map((el) => {
+          const box = el.getBoundingClientRect();
+          return { name: el.tagName + (el.getAttribute("aria-label") ?? ""), left: box.left, right: box.right, top: box.top, bottom: box.bottom };
+        }),
+    );
+    expect(boxes.length, JSON.stringify(boxes)).toBeLessThanOrEqual(2);
+    if (boxes.length === 2) {
+      const [a, b] = boxes;
+      const overlap = a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      expect(overlap, JSON.stringify(boxes)).toBe(false);
+    }
+  });
+});
+
+test.describe("one primary action per screen", () => {
+  for (const route of ["/", "/services/terrace-roof-waterproofing", "/contact"]) {
+    test(`at most one primary button in the first screen of ${route}`, async ({ page }) => {
+      await page.goto(route);
+      const visible = await page.locator('[data-cta="primary"]').evaluateAll((els) =>
+        els.filter((el) => {
+          const box = el.getBoundingClientRect();
+          return box.width > 0 && box.height > 0 && box.bottom > 0 && box.top < window.innerHeight && !el.closest("[inert]");
+        }).length,
+      );
+      expect(visible).toBeLessThanOrEqual(1);
+      if (route !== "/contact") expect(visible).toBe(1);
+    });
+  }
+});
+
 test.describe("desktop navigation", () => {
   test.skip(({ isMobile }) => isMobile, "Desktop layout only");
 
@@ -85,6 +141,32 @@ test.describe("desktop navigation", () => {
     await expect(skip).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("main")).toBeFocused();
+  });
+
+  test("the top level reads Services, Our work, How we work, Service areas, About and Contact", async ({ page }) => {
+    await page.goto("/about");
+    const nav = page.getByRole("navigation", { name: "Main" });
+    await expect(nav.getByRole("link", { name: "Our work" })).toHaveAttribute("href", "/projects");
+    await expect(nav.getByRole("link", { name: "How we work" })).toHaveAttribute("href", "/how-we-work");
+    for (const name of ["Service areas", "About", "Contact"]) await expect(nav.getByRole("link", { name, exact: true })).toBeVisible();
+    await expect(nav.getByText("Projects", { exact: true })).toHaveCount(0);
+  });
+
+  test("the header's call-to-action is outlined until the hero's own has scrolled away", async ({ page }) => {
+    await page.goto("/services/terrace-roof-waterproofing");
+    const headerCta = page.locator('header a[data-track-location="header"][href="/contact"]');
+    await expect(headerCta).not.toHaveAttribute("data-cta", "primary");
+    await page.evaluate(() => window.scrollTo(0, 1600));
+    await expect(headerCta).toHaveAttribute("data-cta", "primary");
+  });
+
+  test("the services menu offers the symptom finder", async ({ page }) => {
+    await page.goto("/about");
+    await page.getByRole("button", { name: "Services" }).click();
+    await expect(page.locator("#menu-services").getByRole("link", { name: /Start with the symptom/ })).toHaveAttribute(
+      "href",
+      "/#where-water-gets-in",
+    );
   });
 
   test("phone number is visible in the header", async ({ page }) => {

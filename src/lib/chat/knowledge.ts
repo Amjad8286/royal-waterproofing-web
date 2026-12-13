@@ -1,5 +1,5 @@
 import "server-only";
-import { cta, differentiators, processSteps, site } from "@/config/site";
+import { capabilities, cta, differentiators, processSteps, site, stats } from "@/config/site";
 import { chatAlsoAsked, chatKnowledge } from "@/content/chat";
 import { faqCategories } from "@/content/faqs";
 import {
@@ -185,6 +185,42 @@ function areaDocs(area: Area): KnowledgeDoc[] {
   ];
 }
 
+/** The company's confirmed track record and materials (company profile, via src/config/site.ts). */
+function companyDocs(): KnowledgeDoc[] {
+  const docs: KnowledgeDoc[] = [];
+  const shown = confirmed(stats);
+  const years = shown.find((stat) => stat.id === "years");
+  const projects = shown.find((stat) => stat.id === "projects");
+  const clientCount = shown.find((stat) => stat.id === "clients");
+  if (years) {
+    const record = [
+      projects ? `executed ${projects.value}${projects.suffix} projects` : "",
+      clientCount ? `served ${clientCount.value}${clientCount.suffix} clients` : "",
+    ].filter(Boolean);
+    docs.push({
+      id: "company:experience",
+      title: "How much experience do you have?",
+      keywords: ["experience", "years", "old", "since", "established", "long", "history", "track", "record", "projects", "done"],
+      body: site.specialism,
+      answer: `${site.specialism}. Together with our sister concerns, we have ${years.value} years of experience in waterproofing${
+        record.length ? `, and we've ${record.join(" and ")}` : ""
+      }.`,
+      links: [{ label: "Our work", href: "/projects" }],
+      actions: ["inspection"],
+    });
+  }
+  docs.push({
+    id: "company:materials",
+    title: "Which materials and brands do you use?",
+    keywords: ["materials", "brands", "products", "chemicals", "membrane", "coating", "company", "manufacturer", "use"],
+    body: capabilities.treatments.map((item) => `${item.title}: ${item.description}`).join(" "),
+    answer: `${capabilities.assessment} Depending on the site, that can mean:\n${list(capabilities.materials)}\n\nWe work with systems from ${capabilities.materialBrands.join(", ")}.`,
+    links: [{ label: "All services", href: "/services" }],
+    actions: ["inspection"],
+  });
+  return docs;
+}
+
 export async function buildKnowledge(): Promise<KnowledgeDoc[]> {
   const [services, groups, areas, faqs, problems, sectors, clients] = await Promise.all([
     getServices(),
@@ -287,6 +323,7 @@ export async function buildKnowledge(): Promise<KnowledgeDoc[]> {
       links: [{ label: "Who we work for", href: "/projects" }],
       actions: ["inspection"],
     },
+    ...companyDocs(),
     ...(clients.length
       ? [
           {
@@ -297,8 +334,8 @@ export async function buildKnowledge(): Promise<KnowledgeDoc[]> {
             answer: `Organisations we've worked for include ${clients
               .slice(0, 8)
               .map((client) => client.name)
-              .join(", ")}. The full list is on our home page.`,
-            links: [{ label: "Our clients", href: "/#clients-title" }],
+              .join(", ")}. The full list is on our Our work page.`,
+            links: [{ label: "Our clients", href: "/projects#clients-title" }],
             actions: [],
           } satisfies KnowledgeDoc,
         ]

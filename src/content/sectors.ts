@@ -42,7 +42,7 @@ export const sectors: Sector[] = [
     id: "commercial",
     title: "Offices, shops & hospitality",
     icon: "store",
-    image: "service-commercial",
+    image: "sector-offices",
     summary: "Roofs, podiums and wet areas, phased around business hours.",
     description:
       "Roofs, podiums and wet areas in offices, shops, hotels, restaurants and hospitals — planned in phases and out of hours so the business keeps running.",
@@ -58,7 +58,7 @@ export const sectors: Sector[] = [
     id: "industrial",
     title: "Factories & warehouses",
     icon: "factory",
-    image: "service-industrial",
+    image: "sector-industrial",
     summary: "Metal roofs, tanks and floors, planned around shutdowns.",
     description:
       "Metal roofs, gutters, tanks and floors in factories, warehouses and godowns, scheduled around shifts and shutdowns.",

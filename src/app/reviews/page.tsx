@@ -1,14 +1,14 @@
 import { ExternalLink } from "lucide-react";
 import { TestimonialCard } from "@/components/cards/testimonial-card";
 import { Section } from "@/components/layout/section";
-import { CTASection } from "@/components/sections/cta-section";
+import { ClosingBand } from "@/components/sections/closing-band";
 import { notFound } from "next/navigation";
 import { HeroSection } from "@/components/sections/hero-section";
 import { RatingSummary } from "@/components/sections/rating-summary";
 import { ReviewsExplorer } from "@/components/sections/reviews-explorer";
 import { Button } from "@/components/ui/button";
 import { links } from "@/config/site";
-import { getFormOptions, getReviews, getServices } from "@/lib/content";
+import { getReviews, getServices } from "@/lib/content";
 import { buildMetadata, withCta } from "@/lib/seo";
 import { whatsappMessage } from "@/lib/whatsapp";
 
@@ -19,7 +19,7 @@ export const metadata = buildMetadata({
 });
 
 export default async function ReviewsPage() {
-  const [reviews, services, formOptions] = await Promise.all([getReviews(), getServices(), getFormOptions()]);
+  const [reviews, services] = await Promise.all([getReviews(), getServices()]);
   // Only real, verifiable reviews are published; the page appears once there are some.
   if (reviews.length === 0) notFound();
   const items = reviews.map((review) => ({ key: review.id, service: review.service, node: <TestimonialCard review={review} /> }));
@@ -65,12 +65,7 @@ export default async function ReviewsPage() {
         <ReviewsExplorer items={items} options={options} />
       </Section>
 
-      <CTASection
-        title="Join them — book an inspection"
-        formOptions={formOptions}
-        whatsappText={whatsappMessage()}
-        location="reviews-cta"
-      />
+      <ClosingBand variant="buttons" title="Join them: book an inspection" whatsappText={whatsappMessage()} location="reviews-closing" />
     </>
   );
 }

@@ -1,154 +1,158 @@
 {
   "/": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "4a0b7dd56845f6c4"
+    "lastModified": "2026-12-13",
+    "fingerprint": "bfc09880b0c2d0a3"
   },
   "/about": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "e2a872f7716a9033"
+    "lastModified": "2026-12-13",
+    "fingerprint": "c7c6e8fad4190cdb"
   },
   "/contact": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "0e29d752c0147356"
+    "lastModified": "2026-12-13",
+    "fingerprint": "d43e268947db57b6"
   },
   "/faq": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "4a52b0049aa00db9"
+    "lastModified": "2026-12-13",
+    "fingerprint": "eb597521cdffaeb7"
+  },
+  "/how-we-work": {
+    "lastModified": "2026-12-13",
+    "fingerprint": "6334f39bac73d72f"
   },
   "/privacy-policy": {
-    "lastModified": "2026-10-06",
-    "fingerprint": "ee64e6e89d8f941b"
+    "lastModified": "2026-12-13",
+    "fingerprint": "d335d494cfed5831"
   },
   "/projects": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "f1301b9118919f20"
+    "lastModified": "2026-12-13",
+    "fingerprint": "d7d00794a180e51f"
   },
   "/service-areas": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "6d4a3a60ee234d10"
+    "lastModified": "2026-12-13",
+    "fingerprint": "8d128111de0c393b"
   },
   "/service-areas/andheri": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "b62e67ae2ac0243a"
+    "lastModified": "2026-12-13",
+    "fingerprint": "9f0746431c767a1b"
   },
   "/service-areas/bandra-khar": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "8040bbfd7be9a31a"
+    "lastModified": "2026-12-13",
+    "fingerprint": "c1de34eb46e07adf"
   },
   "/service-areas/bandra-kurla-complex": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "4321bcd40d15c967"
+    "lastModified": "2026-12-13",
+    "fingerprint": "c90c2a672e259957"
   },
   "/service-areas/byculla-mazgaon": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "5e7ad1a3627b8d9a"
+    "lastModified": "2026-12-13",
+    "fingerprint": "d0ff97bff9b24f35"
   },
   "/service-areas/colaba-cuffe-parade": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "5ed051c918271510"
+    "lastModified": "2026-12-13",
+    "fingerprint": "0fb4eb17c1dcdb17"
   },
   "/service-areas/dadar-worli": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "d6f2771c58bb42c2"
+    "lastModified": "2026-12-13",
+    "fingerprint": "e038992b90da1203"
   },
   "/service-areas/dahisar-mira-road": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "bb7c34e3c4fcc0f2"
+    "lastModified": "2026-12-13",
+    "fingerprint": "02c7923e1e2e47f7"
   },
   "/service-areas/fort-nariman-point": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "723cba9fcb202c77"
+    "lastModified": "2026-12-13",
+    "fingerprint": "6586e0e3de31a3df"
   },
   "/service-areas/girgaon-grant-road": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "979e196ba2c43cb2"
+    "lastModified": "2026-12-13",
+    "fingerprint": "a8bcb4f010dc966b"
   },
   "/service-areas/goregaon-to-borivali": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "9ed271955b687900"
+    "lastModified": "2026-12-13",
+    "fingerprint": "6b716223e64c5498"
   },
   "/service-areas/kurla-ghatkopar-chembur": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "40f96c8325b05676"
+    "lastModified": "2026-12-13",
+    "fingerprint": "afa24b57f33f73a5"
   },
   "/service-areas/malabar-hill-peddar-road": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "61f8dbf2d58c55db"
+    "lastModified": "2026-12-13",
+    "fingerprint": "1cea632b0d599c97"
   },
   "/service-areas/mulund-bhandup": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "a0327d00b68edacb"
+    "lastModified": "2026-12-13",
+    "fingerprint": "e5cc3aa37d297911"
   },
   "/service-areas/navi-mumbai": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "4aa1a432714af257"
+    "lastModified": "2026-12-13",
+    "fingerprint": "ffa801d7cecf4e6f"
   },
   "/service-areas/parel-sewri": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "8ed40d1221e8e70d"
+    "lastModified": "2026-12-13",
+    "fingerprint": "1838c802acf46401"
   },
   "/service-areas/powai": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "32c2373493149f7c"
+    "lastModified": "2026-12-13",
+    "fingerprint": "4c4d2699662f98e1"
   },
   "/service-areas/santacruz": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "7772cc073e09838d"
+    "lastModified": "2026-12-13",
+    "fingerprint": "32467b7f2195510a"
   },
   "/service-areas/sion-wadala": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "f3c6b7d913b93acf"
+    "lastModified": "2026-12-13",
+    "fingerprint": "ef11a11807080811"
   },
   "/service-areas/thane": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "c97a2ae54b1948f4"
+    "lastModified": "2026-12-13",
+    "fingerprint": "4f563ed047b8a8a0"
   },
   "/service-areas/vile-parle-juhu": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "204b676f7028c141"
+    "lastModified": "2026-12-13",
+    "fingerprint": "f9d88489d492a1b2"
   },
   "/services": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "d3fc2e5e3bb62dd8"
+    "lastModified": "2026-12-13",
+    "fingerprint": "8afdbfa15e5b3a58"
   },
   "/services/basement-waterproofing": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "6c6ca868fde29b8c"
+    "lastModified": "2026-12-13",
+    "fingerprint": "6714cd97aeb07b49"
   },
   "/services/bathroom-waterproofing": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "baa1f915cd5c215a"
+    "lastModified": "2026-12-13",
+    "fingerprint": "4f45cec6c47578a3"
   },
   "/services/commercial-waterproofing": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "ed188ac022382b52"
+    "lastModified": "2026-12-13",
+    "fingerprint": "66b971fb5330b059"
   },
   "/services/crack-repair-sealing": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "09edb54382fb3b17"
+    "lastModified": "2026-12-13",
+    "fingerprint": "f6f5a92569e534f6"
   },
   "/services/industrial-waterproofing": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "3ff153064495d112"
+    "lastModified": "2026-12-13",
+    "fingerprint": "dc144f070348ece8"
   },
   "/services/leakage-detection-repair": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "797ea17e79ee591d"
+    "lastModified": "2026-12-13",
+    "fingerprint": "c43e9f189b42b6e5"
   },
   "/services/new-construction-waterproofing": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "12f10ac5e4613350"
+    "lastModified": "2026-12-13",
+    "fingerprint": "9b092f2b688289f4"
   },
   "/services/terrace-roof-waterproofing": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "2b1973dd00ff93cf"
+    "lastModified": "2026-12-13",
+    "fingerprint": "a1628aff4e7aa0c9"
   },
   "/services/wall-dampness-treatment": {
-    "lastModified": "2026-10-07",
-    "fingerprint": "f9c895fc309ca66c"
+    "lastModified": "2026-12-13",
+    "fingerprint": "821d05e44fbe043c"
   },
   "/terms": {
-    "lastModified": "2026-10-02",
-    "fingerprint": "dc6c0a11f5376415"
+    "lastModified": "2026-12-13",
+    "fingerprint": "172a7b7f9a3ca0ef"
   }
 }

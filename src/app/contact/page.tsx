@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
-import { Eyebrow, SectionHeading } from "@/components/layout/section-heading";
+import { SectionHeader } from "@/components/layout/section-header";
 import { MapFacade } from "@/components/media/map-facade";
 import { FAQAccordion } from "@/components/sections/faq-accordion";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
@@ -30,15 +30,28 @@ const nextSteps = [
   { title: "You get a written quotation", text: "Itemised, with the recommended system and schedule. No obligation to go ahead." },
 ];
 
-function ContactCard({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
+function Channel({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
-    <li className="flex gap-4 border-b border-concrete-300 py-4 last:border-b-0">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-royal-50 text-royal-700">{icon}</span>
+    <li className="flex gap-4 py-4">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-royal-50 text-royal-700">{icon}</span>
       <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">{label}</p>
-        <div className="mt-0.5 text-[0.9375rem] text-navy-900">{children}</div>
+        <p className="label text-ink-muted">{label}</p>
+        <div className="mt-1 text-navy-900">{children}</div>
       </div>
     </li>
+  );
+}
+
+/** In a narrow column (small phones, the sidebar at 1024px) the address wraps after the "@", not mid-word. */
+function EmailAddress({ email }: { email: string }) {
+  const at = email.indexOf("@");
+  if (at < 0) return email;
+  return (
+    <>
+      {email.slice(0, at + 1)}
+      <wbr />
+      {email.slice(at + 1)}
+    </>
   );
 }
 
@@ -48,84 +61,100 @@ export default async function ContactPage() {
 
   return (
     <>
-      <section aria-labelledby="hero-title" className="border-b border-concrete-300 bg-concrete-100">
-        <Container className="py-10 sm:py-12">
-          <Breadcrumbs items={[{ name: "Contact", href: "/contact" }]} className="mb-8" />
-          <Eyebrow className="mb-4">Contact</Eyebrow>
+      <section aria-labelledby="hero-title" className="bg-concrete-50">
+        <Container className="pt-6 pb-6 sm:pt-10 sm:pb-10 lg:pt-12">
+          <Breadcrumbs items={[{ name: "Contact", href: "/contact" }]} className="mb-5 sm:mb-8" />
           <h1 id="hero-title" className="text-h1">
             {cta.contactHeading.replace(/^./, (c) => c.toUpperCase())}
           </h1>
-          <p className="mt-4 max-w-2xl text-lead text-ink-muted">
-            Tell us what&apos;s happening — or {cta.quote.toLowerCase()}. We call you back, inspect, find the cause and give
-            you a written quotation.
+          <p className="mt-3 max-w-2xl text-lead text-ink">
+            Tell us what&apos;s happening. We call you back, inspect, find the cause and give you a written quotation.
           </p>
         </Container>
       </section>
 
-      <div className="bg-concrete-100 pb-16 lg:pb-24">
-        <Container className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_24rem]">
-          <section aria-labelledby="form-title" className="-mt-px rounded-md border border-concrete-300 bg-white p-5 shadow-card sm:p-8">
-            <h2 id="form-title" className="font-heading text-h3 text-navy-900">
+      <div className="bg-concrete-50 pb-16 lg:pb-24">
+        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <section aria-labelledby="form-title" className="rounded-md border border-concrete-300 bg-white p-5 shadow-card sm:p-8 lg:col-span-7">
+            <h2 id="form-title" className="text-h3">
               Your details
             </h2>
-            <p className="mt-1 text-sm text-ink-muted">Takes about a minute. Only the first four fields are required.</p>
-            <ContactForm className="mt-6" variant="full" location="contact-page" prefillFromQuery services={formOptions.services} areas={formOptions.areas} />
+            <p className="mt-1 text-small text-ink-muted">Takes about a minute.</p>
+            <ContactForm
+              className="mt-6"
+              variant="full"
+              location="contact-page"
+              prefillFromQuery
+              services={formOptions.services}
+              areas={formOptions.areas}
+            />
           </section>
 
-          <aside className="space-y-6 lg:pt-0" aria-label="Other ways to reach us">
-            <div className="rounded-md border border-concrete-300 bg-white px-5 py-2 shadow-card">
-              <ul>
-                <ContactCard icon={<Phone className="size-5" aria-hidden="true" />} label="Call">
-                  <a href={site.contact.phone.href} className="font-semibold hover:underline" {...trackAttrs("call_click", "contact-page")}>
+          <aside className="space-y-12 lg:col-span-4 lg:col-start-9 lg:pt-2" aria-label="Other ways to reach us">
+            <div>
+              <h2 className="text-h4">Or reach us directly</h2>
+              <ul className="hairline-rows mt-2">
+                <Channel icon={<Phone className="size-5" aria-hidden="true" />} label="Call">
+                  <a
+                    href={site.contact.phone.href}
+                    className="tabular text-lead font-bold hover:text-royal-700 hover:underline"
+                    {...trackAttrs("call_click", "contact-page")}
+                  >
                     {site.contact.phone.display}
                   </a>
-                </ContactCard>
-                <ContactCard icon={<WhatsAppIcon className="size-5" />} label="WhatsApp">
+                </Channel>
+                <Channel icon={<WhatsAppIcon className="size-5 text-whatsapp-dark" />} label="WhatsApp">
                   <a
                     href={whatsappUrl(whatsappMessage())}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold hover:underline"
+                    className="font-semibold hover:text-royal-700 hover:underline"
                     {...trackAttrs("whatsapp_click", "contact-page")}
                   >
                     Message us — photos welcome
                   </a>
-                </ContactCard>
-                <ContactCard icon={<Mail className="size-5" aria-hidden="true" />} label="Email">
-                  <a href={`mailto:${site.contact.email}`} className="break-all font-semibold hover:underline">
-                    {site.contact.email}
+                </Channel>
+                <Channel icon={<Mail className="size-5" aria-hidden="true" />} label="Email">
+                  <a href={`mailto:${site.contact.email}`} className="font-semibold wrap-break-word hover:text-royal-700 hover:underline">
+                    <EmailAddress email={site.contact.email} />
                   </a>
-                </ContactCard>
-                <ContactCard icon={<MapPin className="size-5" aria-hidden="true" />} label="Office">
+                </Channel>
+                <Channel icon={<MapPin className="size-5" aria-hidden="true" />} label="Office">
                   <address className="not-italic">{address.full}</address>
                   <a
                     href={site.contact.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-royal-700 hover:underline"
+                    className="mt-1 inline-flex items-center gap-1.5 text-small font-semibold text-royal-700 hover:underline"
                   >
                     Get directions <ExternalLink className="size-3.5" aria-hidden="true" />
                   </a>
-                </ContactCard>
+                </Channel>
                 {site.hours ? (
-                  <ContactCard icon={<Clock className="size-5" aria-hidden="true" />} label="Hours">
+                  <Channel icon={<Clock className="size-5" aria-hidden="true" />} label="Hours">
                     {site.hours.display}
-                  </ContactCard>
+                  </Channel>
                 ) : null}
               </ul>
             </div>
 
-            <div className="tone-navy rounded-md bg-navy-900 p-6 text-white">
-              <h2 className="font-heading text-h4 text-white">What happens next</h2>
-              <ol className="mt-5 space-y-5">
+            <div>
+              <h2 className="text-h4">What happens next</h2>
+              <ol className="mt-6">
                 {nextSteps.map((step, i) => (
-                  <li key={step.title} className="flex gap-4">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-wave-300 font-heading font-bold text-navy-950">
+                  <li key={step.title} className="relative flex gap-4 pb-7 last:pb-0">
+                    {i < nextSteps.length - 1 ? (
+                      <span aria-hidden="true" className="absolute top-9 bottom-1 left-4 w-px bg-concrete-400" />
+                    ) : null}
+                    <span
+                      aria-hidden="true"
+                      className="tabular relative flex size-8 shrink-0 items-center justify-center rounded-full bg-navy-900 font-heading font-bold text-white"
+                    >
                       {i + 1}
                     </span>
                     <div>
-                      <p className="font-semibold text-white">{step.title}</p>
-                      <p className="mt-0.5 text-sm text-white/75">{step.text}</p>
+                      <p className="font-semibold text-navy-900">{step.title}</p>
+                      <p className="mt-1 text-ink-muted">{step.text}</p>
                     </div>
                   </li>
                 ))}
@@ -136,18 +165,16 @@ export default async function ContactPage() {
       </div>
 
       <Section labelledBy="map-title">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
-          <div>
-            <SectionHeading id="map-title" eyebrow="Find us" title={`Our office in ${address.locality}`} />
-            <p className="mt-4 text-ink-muted">
-              {address.full}. Call or WhatsApp before visiting so someone is there to meet you.
-            </p>
+        <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <SectionHeader id="map-title" title={`Our office in ${address.locality}`} />
+            <p className="mt-4 text-ink">{address.full}. Call or WhatsApp before visiting so someone is there to meet you.</p>
             <div className="mt-8">
               <MapFacade query={site.contact.mapEmbedQuery} mapsUrl={site.contact.mapsUrl} addressLabel={address.full} />
             </div>
           </div>
-          <div>
-            <SectionHeading eyebrow="Before you book" title="Quick answers" />
+          <div className="lg:col-span-4 lg:col-start-9">
+            <SectionHeader title="Quick answers" />
             <FAQAccordion faqs={faqs} className="mt-8" />
           </div>
         </div>

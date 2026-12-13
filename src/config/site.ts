@@ -7,6 +7,12 @@ import type { Certification, IconName, ProcessStep, Stat, TitledText } from "@/t
  * inspection) are used as-is. Anything not yet confirmed is either left out
  * (`null`) or flagged `placeholder: true`, which hides it on the live site.
  * `pendingFacts` lists what is still missing.
+ *
+ * Facts marked "company profile" come from the owner's own document,
+ * "Royal Waterproofing Co. — Company Profile 2026" (supplied December 2026):
+ * experience, projects and clients served, the workmanship warranty, the
+ * treatments, materials and brands, and the wider project footprint. They are
+ * worded as the profile words them; nothing is rounded up or extended.
  */
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -84,9 +90,25 @@ export const site = {
     cities: ["Mumbai", "Thane", "Navi Mumbai"],
     /** The wider area covered, for copy such as "across Mumbai, Thane and Navi Mumbai". */
     serviceRegion: "Mumbai, Thane and Navi Mumbai",
+    /**
+     * Company profile: larger projects outside the home market ("Pan-India footprint").
+     * Copy only — not service areas, area pages or `areaServed`, which stay Mumbai, Thane and Navi Mumbai.
+     */
+    projectFootprint: ["Delhi NCR", "Bengaluru", "Hyderabad", "Pune", "Chhatrapati Sambhajinagar"],
     areaUnit: "sq ft",
     rainySeason: "the monsoon",
   },
+
+  /** Company profile: "Specialists in chemical and conventional waterproofing treatment". */
+  specialism: "Specialists in chemical and conventional waterproofing",
+
+  /**
+   * Company profile: "Together with our sister concerns, we bring 58 years of
+   * experience in specialized waterproofing." It's combined experience, not the
+   * company's age, so it's always shown with "with our sister concerns" and
+   * never used as a founding date (`foundedYear` stays null).
+   */
+  experience: { years: 58, with: "with our sister concerns" },
 
   contact: {
     phone: { display: "+91 97020 08187", href: "tel:+919702008187" },
@@ -126,10 +148,16 @@ export const site = {
     placeholder: true,
   },
 
+  /**
+   * Company profile: "Our workmanship is backed by a 10-year warranty." Shown as
+   * the profile states it. What it covers and excludes, per service, is still to
+   * come (pendingFacts → warranty), so the per-service warranty terms stay hidden.
+   */
   warranty: {
-    headline: "Written warranty on every job",
-    upTo: { value: "Up to 10-year written warranty", placeholder: true },
-    placeholder: true,
+    years: 10,
+    headline: "10-year workmanship warranty",
+    statement: "Our workmanship is backed by a 10-year warranty.",
+    placeholder: false,
   },
 
   social: [] as { label: string; href: string }[],
@@ -165,27 +193,70 @@ export const cta = {
 export const inCity = ` in ${site.market.primaryCity}`;
 
 /**
- * Honest trust signals shown beside CTAs. Only confirmed facts and the way the
- * company works belong here — never ratings, warranties or numbers until real.
+ * Honest trust signals shown beside CTAs, strongest first (heroes show the
+ * first three). Only confirmed facts and the way the company works belong
+ * here — never ratings or numbers until real.
  */
 export const trustPoints: { icon: IconName; text: string }[] = [
+  ...(site.warranty.placeholder ? [] : [{ icon: "shield-check" as const, text: site.warranty.headline }]),
   ...(site.inspection.isFree ? [{ icon: "clipboard-check" as const, text: "Free site inspection" }] : []),
   { icon: "file-text", text: "Written, itemised quotation" },
   { icon: "map-pin", text: `Based in ${address.locality}, ${address.city}` },
   { icon: "building", text: "Flats, societies & businesses" },
 ];
 
+/** Company profile figures (cover page), worded as the profile states them. */
 export const stats: Stat[] = [
-  { id: "projects", value: 750, suffix: "+", label: "Projects completed", placeholder: true },
-  { id: "years", value: 12, suffix: "+", label: "Years in waterproofing", placeholder: true },
   {
-    id: "area",
-    value: 1.5,
-    suffix: "M+",
-    label: `${site.market.areaUnit} waterproofed`,
-    placeholder: true,
+    id: "years",
+    value: site.experience.years,
+    suffix: "+",
+    label: `Years of waterproofing, ${site.experience.with}`,
+    placeholder: false,
   },
-  { id: "warranty", value: 10, suffix: " yrs", label: "Longest written warranty", placeholder: true },
+  { id: "projects", value: 500, suffix: "+", label: "Projects executed", placeholder: false },
+  { id: "clients", value: 100, suffix: "+", label: "Clients served", placeholder: false },
+  { id: "warranty", value: site.warranty.years, suffix: "-year", label: "Workmanship warranty", placeholder: site.warranty.placeholder },
+];
+
+/**
+ * What the company does and uses, from the company profile ("Scope of works",
+ * "Waterproofing treatments", "Materials and warranty", "Brands we work with").
+ */
+export const capabilities = {
+  treatments: [
+    { title: "Chemical waterproofing", description: "Polymer and chemical injection and coating treatments." },
+    { title: "Conventional waterproofing", description: "Box-type and Shahabad stone treatments." },
+  ] satisfies TitledText[],
+  /** What the company waterproofs. */
+  scope: ["Basements", "Terraces", "Bathrooms", "Water tanks", "Swimming pools", "Reservoirs", "Ducts", "Walls", "Expansion joints"],
+  /** Selected to suit site conditions. */
+  materials: [
+    "Polyurethane and acrylic coatings",
+    "HDPE and bituminous membranes",
+    "Crystalline admixtures",
+    "Epoxy and polyurethane injection grouts",
+  ],
+  /** Manufacturers whose systems the company works with. Names only: their logos need each manufacturer's permission. */
+  materialBrands: ["Dr. Fixit", "Fosroc", "BASF", "Sika", "Kemper System", "Vandex"],
+  team: "Our team of engineers, waterproofing specialists and consultants is supported by the equipment, materials and infrastructure needed for site execution.",
+  assessment: "We assess each project individually to select a technically suitable and cost-effective treatment.",
+};
+
+/** How a larger project runs on site, from the company profile ("From mobilisation to handover"). */
+export const projectDelivery: TitledText[] = [
+  {
+    title: "Plan and mobilise",
+    description: "We review the scope and site conditions, agree the work sequence, and arrange materials, tools and manpower.",
+  },
+  {
+    title: "Execute and inspect",
+    description: "Site engineers supervise surface preparation and waterproofing, and record progress, safety checks and inspections.",
+  },
+  {
+    title: "Test and hand over",
+    description: "We carry out the specified tests, record measurements, close snags, and submit billing and handover documents.",
+  },
 ];
 
 /** How the company works. Confirm each one is accurate before launch. */
@@ -215,6 +286,13 @@ export const differentiators: (TitledText & { icon: IconName })[] = [
       "Where the area allows it, the finished work is flood- or water-tested so you see it holding before we leave.",
   },
   {
+    // Company profile: "Site engineers supervise surface preparation and waterproofing. Record progress, safety checks and inspections."
+    icon: "hard-hat",
+    title: "Engineer-supervised, on record",
+    description:
+      "Site engineers supervise the surface preparation and the waterproofing, and record progress, safety checks and inspections.",
+  },
+  {
     icon: "sparkle-clean",
     title: "Clean, supervised work",
     description:
@@ -233,29 +311,34 @@ export const processSteps: ProcessStep[] = [
   {
     title: "Tell us what's happening",
     description: "Call, WhatsApp or send the form. Photos or a short video of the leak help us prepare.",
+    short: "Call, WhatsApp or send the form. Photos of the leak help.",
     timing: { value: "Call back within 2 working hours", placeholder: true },
   },
   {
     title: site.inspection.isFree ? "Free inspection & diagnosis" : "Inspection & diagnosis",
     description:
       "We visit and trace the water path with moisture readings and visual checks, plus flood or pressure tests where needed.",
+    short: "We trace the water path with moisture readings, and tests where needed.",
     timing: { value: "Usually within 1–3 days", placeholder: true },
   },
   {
     title: "Written quotation",
     description: "You get the cause, the recommended system, an itemised price and the schedule, in writing.",
+    short: "The cause, the system, an itemised price and the schedule.",
     timing: { value: "Within 48 hours of inspection", placeholder: true },
   },
   {
     title: "Treatment",
     description:
       "Surface preparation, repairs and the waterproofing system applied in the specified coats, with checks at each stage.",
+    short: "Preparation, repairs and the specified system, checked at each stage.",
     timing: { value: "Most homes: 1–5 working days", placeholder: true },
   },
   {
     title: "Water test & handover",
     description:
       "Where the area allows it, the finished work is water-tested. Then we clean up and hand over with simple care instructions.",
+    short: "Water-tested where the area allows, then a clean handover.",
   },
 ];
 
@@ -303,25 +386,42 @@ export const pendingFacts: { field: string; note: string; blocksLaunch: boolean 
     note: "Confirm the areas you serve (src/content/areas.ts): the Mumbai, Thane and Navi Mumbai list, and whether the Delhi areas (sample, hidden) should go live — Delhi would also need its own map, structured data and region copy",
     blocksLaunch: true,
   },
-  { field: "differentiators / processSteps", note: "Confirm every 'how we work' statement is accurate", blocksLaunch: true },
+  {
+    field: "differentiators / processSteps",
+    note: "Confirm every 'how we work' statement is accurate (the company profile supports the engineer supervision, records and testing; the daily clean-up and 'one supervisor accountable for your job' still need confirming)",
+    blocksLaunch: true,
+  },
+  {
+    field: "warranty",
+    note: "The company profile states a 10-year workmanship warranty, now shown site-wide (hero, stats, FAQ, service pages). Confirm it applies to every job, including small repairs, and send the written terms per service (what's covered and excluded), which stay hidden until then",
+    blocksLaunch: true,
+  },
+  {
+    field: "team",
+    note: "The About page names the leadership and project managers from the company profile (names and roles only, no phone numbers). Confirm each person is happy to be named",
+    blocksLaunch: true,
+  },
   { field: "urgentLeak", note: "Confirm you take urgent leak calls (\"Leaking right now? Call us\" in the header)", blocksLaunch: true },
-  { field: "legalName", note: "Registered business name, used in the footer and legal pages (and GSTIN, if you want it shown)", blocksLaunch: true },
+  { field: "legalName", note: "GSTIN, if you want it shown (the company profile gives the name as M/s Royal Waterproofing Co., as used)", blocksLaunch: false },
   { field: "NEXT_PUBLIC_SITE_URL", note: "Production domain (royalwaterproofingco.com, matching the email domain?)", blocksLaunch: true },
   {
     field: "clients",
-    note: "Confirm the client list on the home page (src/content/clients.ts): permission to show each name and logo (37 logos: 16 official files from Commons or the companies' websites, 21 supplied by the owner); that the supplied files match the listed names — Alpine Vistara (logo reads Alpinepeak Developers), IBC Developers (India Builders Corp.), Poonam Highrise (Poonam Group), Runwal (Runwal Realty); that \"Tropicana\" is the Tropicana juice brand (the supplied logo is its wordmark); whether \"Tropicana\" / \"Delhi Tropicana\" and \"IBC Knowledge Park\" / \"IBC Developers\" are different clients; and the spelling \"Shree Gopal Housing Plantations\" (supplied as \"Ghree\")",
+    note: "Confirm the client list (src/content/clients.ts, now on Our work, with a logo strip on the home page) and the selected projects on Our work (src/content/project-record.ts, from the company profile; contract values and site contacts left out): permission to name each client and project and to show each logo; the four clients added from the profile's \"Some major clients\" (Kalpataru, JP Infra, Lodha Group, Romell Group, shown by name); the 37 logos (16 official files from Commons or the companies' websites, 21 supplied by the owner); that the supplied files match the listed names — Alpine Vistara (logo reads Alpinepeak Developers), IBC Developers (India Builders Corp.), Poonam Highrise (Poonam Group), Runwal (Runwal Realty); that \"Tropicana\" is the Tropicana juice brand (the supplied logo is its wordmark); whether \"Tropicana\" / \"Delhi Tropicana\" and \"IBC Knowledge Park\" / \"IBC Developers\" are different clients; and the spelling \"Shree Gopal Housing Plantations\" (supplied as \"Ghree\")",
     blocksLaunch: true,
   },
   { field: "logo", note: "Original vector logo files, if you have them (public/images/brand/ holds a trace of the supplied PNG)", blocksLaunch: false },
   { field: "contact.geo", note: "Office map-pin coordinates (optional; improves the business structured data)", blocksLaunch: false },
   { field: "hours", note: "Business hours — hidden until provided", blocksLaunch: false },
   { field: "responseTime", note: "Call-back promise, e.g. \"within 2 working hours\" — hidden until provided", blocksLaunch: false },
-  { field: "foundedYear", note: "Year founded / years in business — hidden until provided", blocksLaunch: false },
-  { field: "stats", note: "Projects completed, area treated, years — hidden until real", blocksLaunch: false },
+  { field: "foundedYear", note: "Year the company itself was founded, if you want it shown (the profile's 58 years is combined experience with the sister concerns, so it isn't used as a founding date)", blocksLaunch: false },
+  {
+    field: "contact.address",
+    note: "The company profile writes the office as \"Shop 9, B Wing, Adarsh Apartment, 7th Road, Golibar, Santacruz East\"; the site keeps \"S-9, Adarsh Apartment, 7th Rd, Sen Nagar\". Confirm which matches the Google Business Profile, and whether to add the second number in the profile (98209 39369)",
+    blocksLaunch: false,
+  },
   { field: "rating", note: "Google rating and review count — hidden until real and verifiable", blocksLaunch: false },
-  { field: "warranty", note: "Warranty terms per service — hidden until provided", blocksLaunch: false },
   { field: "certifications", note: "Registrations, insurance, training — hidden until provided", blocksLaunch: false },
-  { field: "materialBrands", note: "Material brands used (names/logos only if confirmed and permitted)", blocksLaunch: false },
+  { field: "materialBrands", note: "Brands are named from the company profile, as text. Their logos need each manufacturer's permission", blocksLaunch: false },
   { field: "googleProfileUrl", note: "Google Business Profile and review links", blocksLaunch: false },
   { field: "social", note: "Social profile links (Instagram, Facebook, YouTube)", blocksLaunch: false },
 ];

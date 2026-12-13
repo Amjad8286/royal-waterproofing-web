@@ -35,15 +35,15 @@ The site currently uses licensed stock photos (Pexels; free for commercial use, 
 | `about` | [Pexels photo](https://www.pexels.com/photo/38179316/) | Your office building in Sen Nagar, or a society building you have worked on. |
 | `mumbai-society` | [Pexels photo](https://www.pexels.com/photo/14756146/) | An older Mumbai society building whose terrace or external walls you have treated. |
 | `mumbai-towers-crane` | [Pexels photo](https://www.pexels.com/photo/30331589/) | A new building where you installed the waterproofing during construction. |
-| `site-plans` | [Pexels photo](https://www.pexels.com/photo/7937319/) | Your inspection kit on site: moisture meter, thermal camera, clipboard or tablet, next to the problem area. |
-| `plans-tools` | [Pexels photo](https://www.pexels.com/photo/8470842/) | A written quotation or inspection report on site, with your measuring tools. |
 | `coating-materials` | [Pexels photo](https://www.pexels.com/photo/6764266/) | The materials you use on a job: membrane pails, primers, reinforcing fabric and tools, neatly laid out. |
 | `basement-wall` | [Pexels photo](https://www.pexels.com/photo/16001335/) | A basement or retaining wall before treatment, showing the leak points. |
 | `bathroom-corner` | [Pexels photo](https://www.pexels.com/photo/22589689/) | A bathroom you have re-waterproofed, finished and dry. |
+| `sector-offices` | [Pexels photo](https://www.pexels.com/photo/18356512/) | An office, shop or hotel building you have waterproofed: its roof, podium or external walls. |
+| `sector-industrial` | [Pexels photo](https://www.pexels.com/photo/18289258/) | A factory or warehouse roof you have coated, with the gutters and roof sheets in view. |
 | `service-terrace-roof` | [Pexels photo](https://www.pexels.com/photo/27566315/) | A terrace mid-treatment: membrane going on over a prepared surface, with untreated concrete alongside. |
 | `service-bathroom` | [Pexels photo](https://www.pexels.com/photo/5768318/) | A bathroom stripped back to its waterproofing membrane, with reinforcing tape at the corners and around the floor trap. |
-| `service-basement` | [Pexels photo](https://www.pexels.com/photo/21374999/) | A basement or podium car park you have waterproofed, or injection packers along a leaking crack. |
-| `service-wall-dampness` | [Pexels photo](https://www.pexels.com/photo/10647626/) | A damp wall before treatment, with a moisture meter showing the reading. |
+| `service-basement` | [Pexels photo](https://www.pexels.com/photo/6915501/) | A basement or podium car park you have waterproofed, or injection packers along a leaking crack. |
+| `service-wall-dampness` | [Pexels photo](https://www.pexels.com/photo/10966471/) | An external wall you have treated and repainted, dry and even, with the parapet or a window sill in view. |
 | `service-crack-repair` | [Pexels photo](https://www.pexels.com/photo/9998140/) | A crack opened into a clean groove and sealed, with the finished section beside it. |
 | `service-leak-detection` | [Pexels photo](https://www.pexels.com/photo/15206136/) | A thermal camera or moisture meter tracing a hidden leak, framed with the ceiling stain behind it. |
 | `service-commercial` | [Pexels photo](https://www.pexels.com/photo/35469883/) | A commercial building you have waterproofed, or its roof after treatment. |

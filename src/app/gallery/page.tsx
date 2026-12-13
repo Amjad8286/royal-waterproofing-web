@@ -1,11 +1,11 @@
 import { Section } from "@/components/layout/section";
 import { GalleryGrid, type GalleryEntry } from "@/components/media/gallery-grid";
-import { CTASection } from "@/components/sections/cta-section";
+import { ClosingBand } from "@/components/sections/closing-band";
 import { notFound } from "next/navigation";
 import { HeroSection } from "@/components/sections/hero-section";
 import { PlaceholderBadge } from "@/components/ui/placeholder-badge";
 import { getImage } from "@/content/images";
-import { getFormOptions, getGallery, getServices } from "@/lib/content";
+import { getGallery, getServices } from "@/lib/content";
 import { buildMetadata, withCta } from "@/lib/seo";
 import { whatsappMessage } from "@/lib/whatsapp";
 
@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
 });
 
 export default async function GalleryPage() {
-  const [gallery, services, formOptions] = await Promise.all([getGallery(), getServices(), getFormOptions()]);
+  const [gallery, services] = await Promise.all([getGallery(), getServices()]);
   // The gallery only exists once there are photos of real jobs.
   if (gallery.length === 0) notFound();
 
@@ -58,7 +58,7 @@ export default async function GalleryPage() {
         <GalleryGrid items={items} filters={filters} />
       </Section>
 
-      <CTASection formOptions={formOptions} whatsappText={whatsappMessage()} location="gallery-cta" />
+      <ClosingBand variant="buttons" whatsappText={whatsappMessage()} location="gallery-closing" />
     </>
   );
 }
